@@ -1,0 +1,1859 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dineug/erd-editor/main/json-schema/schema.json",
+  "version": "3.0.0",
+  "settings": {
+    "originX": 0,
+    "originY": 0,
+    "zoomLevel": 1,
+    "show": 996,
+    "database": 2,
+    "databaseName": "",
+    "canvasType": "ERD",
+    "language": 1,
+    "tableNameCase": 1,
+    "columnNameCase": 1,
+    "bracketType": 1,
+    "relationshipDataTypeSync": false,
+    "columnOrder": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "maxWidthComment": -1,
+    "lockSettings": 63,
+    "ddlScripts": {
+      "before": "",
+      "after": "ALTER TABLE [Usuario] ADD CONSTRAINT [CK_Usuario_Dni] CHECK (LEN(dni) = 8 AND dni COLLATE Latin1_General_100_BIN2 NOT LIKE '%[^0-9]%');\nALTER TABLE [Usuario] ADD CONSTRAINT [CK_Usuario_Telefono] CHECK (telefono IS NULL OR (telefono LIKE '9%' AND LEN(telefono) = 9 AND telefono COLLATE Latin1_General_100_BIN2 NOT LIKE '%[^0-9]%'));\nALTER TABLE [Usuario] ADD CONSTRAINT [CK_Usuario_Nombres] CHECK (LEN(LTRIM(RTRIM(nombres))) > 0 AND LEN(LTRIM(RTRIM(apellidos))) > 0);\nALTER TABLE [Usuario] ADD CONSTRAINT [CK_Usuario_Correo] CHECK (correo LIKE '%_@_%._%' AND correo NOT LIKE '%@%@%' AND correo NOT LIKE '% %' AND CHARINDEX(CHAR(9), correo) = 0 AND CHARINDEX(CHAR(10), correo) = 0 AND CHARINDEX(CHAR(13), correo) = 0);\nALTER TABLE [Usuario] ADD CONSTRAINT [CK_Usuario_Hash] CHECK (contrasena COLLATE Latin1_General_100_BIN2 LIKE '$argon2id$%$%$%$%' OR (DATALENGTH(contrasena) = 60 AND contrasena COLLATE Latin1_General_100_BIN2 LIKE '$2[aby]$[0-9][0-9]$%'));\nALTER TABLE [Usuario] ADD CONSTRAINT [CK_Usuario_Rol] CHECK (tipo_usuario IN ('Ciudadano', 'Operador', 'Oficial', 'Administrador'));\nALTER TABLE [Usuario] ADD CONSTRAINT [CK_Usuario_EstadoIntentos] CHECK ((estado_cuenta = 'Activo' AND intentos_fallidos BETWEEN 0 AND 4) OR (estado_cuenta = 'Bloqueado' AND intentos_fallidos = 5) OR (estado_cuenta = 'Inactivo' AND intentos_fallidos BETWEEN 0 AND 5));\nALTER TABLE [Operador] ADD CONSTRAINT [CK_Operador_Codigo] CHECK (LEN(LTRIM(RTRIM(codigo_operador))) > 0);\nALTER TABLE [Unidad_Serenazgo] ADD CONSTRAINT [CK_Unidad_Serenazgo_Codigo] CHECK (LEN(LTRIM(RTRIM(codigo_vehiculo))) > 0);\nALTER TABLE [Unidad_Serenazgo] ADD CONSTRAINT [CK_Unidad_Serenazgo_Placa] CHECK (placa IS NULL OR (LEN(placa) BETWEEN 4 AND 10 AND DATALENGTH(placa) = LEN(placa) AND placa COLLATE Latin1_General_100_BIN2 NOT LIKE '%[^A-Z0-9]%'));\nALTER TABLE [Unidad_Serenazgo] ADD CONSTRAINT [CK_Unidad_Serenazgo_Tipo] CHECK (tipo_unidad IN ('Automovil', 'Camioneta', 'Motocicleta', 'Bicicleta', 'Otro'));\nALTER TABLE [Unidad_Serenazgo] ADD CONSTRAINT [CK_Unidad_Serenazgo_Estado] CHECK (estado_operativo IN ('Disponible', 'En Atencion', 'Mantenimiento', 'Fuera de Servicio'));\nALTER TABLE [Unidad_Serenazgo] ADD CONSTRAINT [CK_Unidad_Serenazgo_GPS] CHECK ((latitud_actual IS NULL AND longitud_actual IS NULL) OR (latitud_actual IS NOT NULL AND longitud_actual IS NOT NULL AND latitud_actual BETWEEN -90 AND 90 AND longitud_actual BETWEEN -180 AND 180));\nCREATE UNIQUE INDEX [UX_Unidad_Serenazgo_Placa] ON [Unidad_Serenazgo] (placa) WHERE placa IS NOT NULL;\nALTER TABLE [Oficial_Serenazgo] ADD CONSTRAINT [CK_Oficial_Serenazgo_Placa] CHECK (LEN(LTRIM(RTRIM(numero_placa_efectivo))) > 0);\nALTER TABLE [Oficial_Serenazgo] ADD CONSTRAINT [CK_Oficial_Serenazgo_Disponibilidad] CHECK (estado_disponibilidad IN ('Disponible', 'Patrullaje', 'En Atencion', 'Fuera de Servicio'));\nALTER TABLE [Administrador] ADD CONSTRAINT [CK_Administrador_Permisos] CHECK (nivel_permisos IN ('Gestion', 'Total'));\nALTER TABLE [Zona_Riesgo] ADD CONSTRAINT [CK_Zona_Riesgo_Datos] CHECK (LEN(LTRIM(RTRIM(distrito))) > 0 AND LEN(LTRIM(RTRIM(nombre_sector))) > 0 AND LEN(LTRIM(RTRIM(poligono_coordenadas))) > 0);\nALTER TABLE [Zona_Riesgo] ADD CONSTRAINT [CK_Zona_Riesgo_Peligrosidad] CHECK (nivel_peligrosidad IN ('Baja', 'Media', 'Alta', 'Critica'));\nALTER TABLE [Vehiculo] ADD CONSTRAINT [CK_Vehiculo_Placa] CHECK (LEN(placa) BETWEEN 4 AND 10 AND DATALENGTH(placa) = LEN(placa) AND placa COLLATE Latin1_General_100_BIN2 NOT LIKE '%[^A-Z0-9]%');\nALTER TABLE [Vehiculo] ADD CONSTRAINT [CK_Vehiculo_Descriptores] CHECK ((marca IS NULL OR (LEN(LTRIM(RTRIM(marca))) > 0)) AND (modelo IS NULL OR (LEN(LTRIM(RTRIM(modelo))) > 0)) AND (color IS NULL OR (LEN(LTRIM(RTRIM(color))) > 0)));\nALTER TABLE [Vehiculo] ADD CONSTRAINT [CK_Vehiculo_Estado] CHECK (estado_vehiculo IN ('SinRegistro', 'Robado', 'Recuperado'));\nALTER TABLE [Vehiculo] ADD CONSTRAINT [CK_Vehiculo_Vigilancia] CHECK ((en_vigilancia = 0 AND fecha_inicio_vigilancia IS NULL) OR (en_vigilancia = 1 AND fecha_inicio_vigilancia IS NOT NULL AND fecha_inicio_vigilancia >= fecha_registro));\nALTER TABLE [Camara_ALPR] ADD CONSTRAINT [CK_Camara_ALPR_Datos] CHECK (LEN(LTRIM(RTRIM(codigo_camara))) > 0 AND LEN(LTRIM(RTRIM(ubicacion_referencia))) > 0);\nALTER TABLE [Camara_ALPR] ADD CONSTRAINT [CK_Camara_ALPR_GPS] CHECK (latitud BETWEEN -90 AND 90 AND longitud BETWEEN -180 AND 180);\nALTER TABLE [Camara_ALPR] ADD CONSTRAINT [CK_Camara_ALPR_Estado] CHECK (estado_camara IN ('Activa', 'Inactiva', 'Mantenimiento'));\nALTER TABLE [Incidente] ADD CONSTRAINT [CK_Incidente_Codigo] CHECK (LEN(LTRIM(RTRIM(codigo_referencia))) > 0);\nALTER TABLE [Incidente] ADD CONSTRAINT [CK_Incidente_Origen] CHECK (origen_alerta IN ('ReporteVecinal', 'BotonPanico', 'ALPR', 'Manual'));\nALTER TABLE [Incidente] ADD CONSTRAINT [CK_Incidente_Tipo] CHECK (tipo_incidente IN ('Robo', 'Hurto', 'Violencia', 'Sospecha', 'VehiculoRobado', 'EmergenciaMedica', 'Incendio', 'Otro'));\nALTER TABLE [Incidente] ADD CONSTRAINT [CK_Incidente_Urgencia] CHECK (nivel_urgencia IN ('Baja', 'Media', 'Alta', 'Critica'));\nALTER TABLE [Incidente] ADD CONSTRAINT [CK_Incidente_GPS] CHECK (latitud BETWEEN -90 AND 90 AND longitud BETWEEN -180 AND 180);\nALTER TABLE [Incidente] ADD CONSTRAINT [CK_Incidente_Textos] CHECK ((direccion_referencia IS NULL OR (LEN(LTRIM(RTRIM(direccion_referencia))) > 0)) AND (descripcion IS NULL OR (LEN(LTRIM(RTRIM(descripcion))) > 0)));\nALTER TABLE [Incidente] ADD CONSTRAINT [CK_Incidente_Estado] CHECK (estado_incidente IN ('Pendiente', 'Confirmado', 'En Atencion', 'Cerrado', 'Descartado'));\nALTER TABLE [Incidente] ADD CONSTRAINT [CK_Incidente_Validacion] CHECK ((esta_validado_oficial = 0 OR id_operador_verificador IS NOT NULL) AND (estado_incidente NOT IN ('Confirmado', 'En Atencion', 'Cerrado') OR esta_validado_oficial = 1));\nALTER TABLE [Incidente] ADD CONSTRAINT [CK_Incidente_Cierre] CHECK ((estado_incidente = 'Cerrado' AND fecha_hora_cierre IS NOT NULL AND fecha_hora_cierre >= fecha_hora_creacion) OR (estado_incidente <> 'Cerrado' AND fecha_hora_cierre IS NULL));\nALTER TABLE [Reporte] ADD CONSTRAINT [CK_Reporte_Canal] CHECK (canal_reporte IN ('ReporteVecinal', 'BotonPanico'));\nALTER TABLE [Reporte] ADD CONSTRAINT [CK_Reporte_Descripcion] CHECK ((canal_reporte = 'BotonPanico' AND descripcion IS NULL) OR (descripcion IS NOT NULL AND LEN(LTRIM(RTRIM(descripcion))) > 0));\nALTER TABLE [Reporte] ADD CONSTRAINT [CK_Reporte_GPS] CHECK (latitud BETWEEN -90 AND 90 AND longitud BETWEEN -180 AND 180);\nALTER TABLE [Lectura_ALPR] ADD CONSTRAINT [CK_Lectura_ALPR_OCR] CHECK (LEN(LTRIM(RTRIM(placa_ocr))) > 0);\nALTER TABLE [Lectura_ALPR] ADD CONSTRAINT [CK_Lectura_ALPR_Confianza] CHECK (nivel_confianza BETWEEN 0 AND 100);\nALTER TABLE [Lectura_ALPR] ADD CONSTRAINT [CK_Lectura_ALPR_Estado] CHECK (estado_validacion IN ('Pendiente', 'Validada', 'Rechazada'));\nALTER TABLE [Lectura_ALPR] ADD CONSTRAINT [CK_Lectura_ALPR_Validacion] CHECK ((estado_validacion = 'Pendiente' AND id_operador_validador IS NULL AND fecha_hora_validacion IS NULL) OR (estado_validacion <> 'Pendiente' AND id_operador_validador IS NOT NULL AND fecha_hora_validacion IS NOT NULL AND fecha_hora_validacion >= fecha_hora_lectura));\nALTER TABLE [Lectura_ALPR] ADD CONSTRAINT [CK_Lectura_ALPR_Asociacion] CHECK ((estado_validacion <> 'Validada' OR id_vehiculo IS NOT NULL) AND (id_incidente IS NULL OR estado_validacion = 'Validada'));\nALTER TABLE [Evidencia] ADD CONSTRAINT [CK_Evidencia_Origen] CHECK ((id_incidente IS NOT NULL AND id_reporte IS NULL) OR (id_incidente IS NULL AND id_reporte IS NOT NULL));\nALTER TABLE [Evidencia] ADD CONSTRAINT [CK_Evidencia_Tipo] CHECK (tipo_archivo IN ('Foto', 'Video'));\nALTER TABLE [Evidencia] ADD CONSTRAINT [CK_Evidencia_Etapa] CHECK (etapa_registro IN ('Reporte', 'Validacion', 'Cierre'));\nALTER TABLE [Evidencia] ADD CONSTRAINT [CK_Evidencia_Original] CHECK (LEN(LTRIM(RTRIM(url_archivo))) > 0);\nALTER TABLE [Evidencia] ADD CONSTRAINT [CK_Evidencia_EstadoAprobacion] CHECK (estado_aprobacion IN ('Pendiente', 'Aprobada', 'Rechazada'));\nALTER TABLE [Evidencia] ADD CONSTRAINT [CK_Evidencia_Moderacion] CHECK ((estado_aprobacion = 'Pendiente' AND id_operador_moderador IS NULL AND fecha_hora_moderacion IS NULL) OR (estado_aprobacion <> 'Pendiente' AND id_operador_moderador IS NOT NULL AND fecha_hora_moderacion IS NOT NULL AND fecha_hora_moderacion >= fecha_hora_subida));\nALTER TABLE [Evidencia] ADD CONSTRAINT [CK_Evidencia_CopiaPublica] CHECK ((estado_aprobacion = 'Aprobada' AND url_publica IS NOT NULL AND LEN(LTRIM(RTRIM(url_publica))) > 0 AND url_publica <> url_archivo) OR (estado_aprobacion <> 'Aprobada' AND url_publica IS NULL));\nALTER TABLE [Asignacion] ADD CONSTRAINT [CK_Asignacion_Tipo] CHECK (tipo_asignacion IN ('Principal', 'Refuerzo'));\nALTER TABLE [Asignacion] ADD CONSTRAINT [CK_Asignacion_ETA] CHECK (tiempo_estimado_min IS NULL OR (tiempo_estimado_min >= 0));\nALTER TABLE [Asignacion] ADD CONSTRAINT [CK_Asignacion_Llegada] CHECK (fecha_hora_llegada IS NULL OR (fecha_hora_llegada >= fecha_hora_asignacion));\nALTER TABLE [Asignacion] ADD CONSTRAINT [CK_Asignacion_Cierre] CHECK ((fecha_hora_cierre IS NULL AND resultado_intervencion IS NULL AND observacion_cierre IS NULL) OR (fecha_hora_cierre IS NOT NULL AND resultado_intervencion IS NOT NULL AND resultado_intervencion IN ('Atendido', 'Derivado a PNP', 'Falsa Alarma') AND fecha_hora_cierre >= COALESCE(fecha_hora_llegada, fecha_hora_asignacion) AND (observacion_cierre IS NULL OR (LEN(LTRIM(RTRIM(observacion_cierre))) > 0))));\nCREATE UNIQUE INDEX [UX_Asignacion_IncidenteUnidad_Abierta] ON [Asignacion] (id_incidente, id_unidad) WHERE fecha_hora_cierre IS NULL;\nALTER TABLE [Solicitud_Refuerzo] ADD CONSTRAINT [CK_Solicitud_Refuerzo_Destino] CHECK ((id_unidad_destino IS NOT NULL AND dependencia_destino IS NULL) OR (id_unidad_destino IS NULL AND dependencia_destino IS NOT NULL AND LEN(LTRIM(RTRIM(dependencia_destino))) > 0));\nALTER TABLE [Solicitud_Refuerzo] ADD CONSTRAINT [CK_Solicitud_Refuerzo_GPS] CHECK (latitud BETWEEN -90 AND 90 AND longitud BETWEEN -180 AND 180);\nALTER TABLE [Solicitud_Refuerzo] ADD CONSTRAINT [CK_Solicitud_Refuerzo_Despacho] CHECK (id_asignacion_refuerzo IS NULL OR id_asignacion_refuerzo > id_asignacion_solicitante);\nCREATE UNIQUE INDEX [UX_Solicitud_Refuerzo_Despacho] ON [Solicitud_Refuerzo] (id_asignacion_refuerzo) WHERE id_asignacion_refuerzo IS NOT NULL;\nALTER TABLE [Configuracion_Sistema] ADD CONSTRAINT [CK_Configuracion_Sistema_Datos] CHECK (LEN(LTRIM(RTRIM(clave_parametro))) > 0 AND LEN(LTRIM(RTRIM(valor_parametro))) > 0);\nALTER TABLE [Configuracion_Sistema] ADD CONSTRAINT [CK_Configuracion_Sistema_Descripcion] CHECK (descripcion IS NULL OR (LEN(LTRIM(RTRIM(descripcion))) > 0));\nALTER TABLE [Configuracion_Sistema] ADD CONSTRAINT [CK_Configuracion_Sistema_Parametros] CHECK (clave_parametro NOT IN ('radio_despacho_m', 'radio_duplicados_m', 'umbral_reasignacion_s') OR (TRY_CONVERT(INT, valor_parametro) IS NOT NULL AND TRY_CONVERT(INT, valor_parametro) > 0));"
+    }
+  },
+  "doc": {
+    "tableIds": [
+      "t_Usuario",
+      "t_Ciudadano",
+      "t_Operador",
+      "t_Unidad_Serenazgo",
+      "t_Oficial_Serenazgo",
+      "t_Administrador",
+      "t_Zona_Riesgo",
+      "t_Vehiculo",
+      "t_Camara_ALPR",
+      "t_Incidente",
+      "t_Reporte",
+      "t_Incidente_Vehiculo",
+      "t_Lectura_ALPR",
+      "t_Evidencia",
+      "t_Asignacion",
+      "t_Solicitud_Refuerzo",
+      "t_Configuracion_Sistema"
+    ],
+    "relationshipIds": [
+      "r_FK_Ciudadano_Usuario",
+      "r_FK_Operador_Usuario",
+      "r_FK_Oficial_Usuario",
+      "r_FK_Oficial_Unidad",
+      "r_FK_Administrador_Usuario",
+      "r_FK_Camara_Zona",
+      "r_FK_Incidente_Zona",
+      "r_FK_Incidente_Operador",
+      "r_FK_Reporte_Ciudadano",
+      "r_FK_Reporte_Incidente",
+      "r_FK_Incidente_Vehiculo_Incidente",
+      "r_FK_Incidente_Vehiculo_Vehiculo",
+      "r_FK_Lectura_ALPR_Camara",
+      "r_FK_Lectura_ALPR_Vehiculo",
+      "r_FK_Lectura_ALPR_Incidente",
+      "r_FK_Lectura_ALPR_Operador",
+      "r_FK_Lectura_ALPR_IncidenteVehiculo",
+      "r_FK_Evidencia_Incidente",
+      "r_FK_Evidencia_Reporte",
+      "r_FK_Evidencia_Moderador",
+      "r_FK_Asignacion_Incidente",
+      "r_FK_Asignacion_Unidad",
+      "r_FK_Asignacion_Operador",
+      "r_FK_Asignacion_Oficial",
+      "r_FK_Solicitud_Refuerzo_Solicitante",
+      "r_FK_Solicitud_Refuerzo_Unidad",
+      "r_FK_Solicitud_Refuerzo_Despacho",
+      "r_FK_Config_Administrador"
+    ],
+    "indexIds": [
+      "i_UQ_Zona_DistritoSector"
+    ]
+  },
+  "collections": {
+    "tableEntities": {
+      "t_Administrador": {
+        "id": "t_Administrador",
+        "name": "Administrador",
+        "comment": "Perfil encargado de la configuración.\nCK_Administrador_Permisos",
+        "columnIds": [
+          "c_Administrador_id_administrador",
+          "c_Administrador_id_usuario",
+          "c_Administrador_nivel_permisos"
+        ],
+        "ui": {
+          "x": 195.9682,
+          "y": -127.7414,
+          "color": "#287D77"
+        }
+      },
+      "t_Asignacion": {
+        "id": "t_Asignacion",
+        "name": "Asignacion",
+        "comment": "Despacho y desenlace operativo. El índice único se limita a intervenciones abiertas.\nCK_Asignacion_Tipo\nCK_Asignacion_ETA\nCK_Asignacion_Llegada\nCK_Asignacion_Cierre\nUX_Asignacion_IncidenteUnidad_Abierta (id_incidente, id_unidad) WHERE fecha_hora_cierre IS NULL",
+        "columnIds": [
+          "c_Asignacion_id_asignacion",
+          "c_Asignacion_id_incidente",
+          "c_Asignacion_id_unidad",
+          "c_Asignacion_id_operador",
+          "c_Asignacion_id_oficial",
+          "c_Asignacion_tipo_asignacion",
+          "c_Asignacion_tiempo_estimado_min",
+          "c_Asignacion_fecha_hora_asignacion",
+          "c_Asignacion_fecha_hora_llegada",
+          "c_Asignacion_fecha_hora_cierre",
+          "c_Asignacion_observacion_cierre",
+          "c_Asignacion_resultado_intervencion"
+        ],
+        "ui": {
+          "x": 754.195,
+          "y": 979.0314,
+          "color": "#7556A0"
+        }
+      },
+      "t_Camara_ALPR": {
+        "id": "t_Camara_ALPR",
+        "name": "Camara_ALPR",
+        "comment": "Dispositivo de lectura de placas.\nCK_Camara_ALPR_Datos\nCK_Camara_ALPR_GPS\nCK_Camara_ALPR_Estado",
+        "columnIds": [
+          "c_Camara_ALPR_id_camara_alpr",
+          "c_Camara_ALPR_id_zona",
+          "c_Camara_ALPR_codigo_camara",
+          "c_Camara_ALPR_latitud",
+          "c_Camara_ALPR_longitud",
+          "c_Camara_ALPR_ubicacion_referencia",
+          "c_Camara_ALPR_estado_camara"
+        ],
+        "ui": {
+          "x": 2044.3543,
+          "y": 955.3222,
+          "color": "#9A5B26"
+        }
+      },
+      "t_Ciudadano": {
+        "id": "t_Ciudadano",
+        "name": "Ciudadano",
+        "comment": "Perfil ciudadano y preferencias de anonimato.",
+        "columnIds": [
+          "c_Ciudadano_id_ciudadano",
+          "c_Ciudadano_id_usuario",
+          "c_Ciudadano_es_anonimo_por_defecto",
+          "c_Ciudadano_recibir_notificaciones"
+        ],
+        "ui": {
+          "x": 425,
+          "y": 30,
+          "color": "#287D77"
+        }
+      },
+      "t_Configuracion_Sistema": {
+        "id": "t_Configuracion_Sistema",
+        "name": "Configuracion_Sistema",
+        "comment": "Parámetros operativos de la central.\nCK_Configuracion_Sistema_Datos\nCK_Configuracion_Sistema_Descripcion\nCK_Configuracion_Sistema_Parametros",
+        "columnIds": [
+          "c_Configuracion_Sistema_id_configuracion",
+          "c_Configuracion_Sistema_id_administrador",
+          "c_Configuracion_Sistema_clave_parametro",
+          "c_Configuracion_Sistema_valor_parametro",
+          "c_Configuracion_Sistema_descripcion",
+          "c_Configuracion_Sistema_fecha_ultima_modificacion"
+        ],
+        "ui": {
+          "x": 685.0809,
+          "y": -281.5318,
+          "color": "#287D77"
+        }
+      },
+      "t_Evidencia": {
+        "id": "t_Evidencia",
+        "name": "Evidencia",
+        "comment": "Archivo de un aviso o expediente. Su copia pública requiere aprobación independiente.\nCK_Evidencia_Origen\nCK_Evidencia_Tipo\nCK_Evidencia_Etapa\nCK_Evidencia_Original\nCK_Evidencia_EstadoAprobacion\nCK_Evidencia_Moderacion\nCK_Evidencia_CopiaPublica",
+        "columnIds": [
+          "c_Evidencia_id_evidencia",
+          "c_Evidencia_id_incidente",
+          "c_Evidencia_tipo_archivo",
+          "c_Evidencia_etapa_registro",
+          "c_Evidencia_url_archivo",
+          "c_Evidencia_fecha_hora_subida",
+          "c_Evidencia_id_reporte",
+          "c_Evidencia_estado_aprobacion",
+          "c_Evidencia_url_publica",
+          "c_Evidencia_id_operador_moderador",
+          "c_Evidencia_fecha_hora_moderacion"
+        ],
+        "ui": {
+          "x": 1693.226,
+          "y": 99.194,
+          "color": "#2F68A5"
+        }
+      },
+      "t_Incidente": {
+        "id": "t_Incidente",
+        "name": "Incidente",
+        "comment": "Expediente consolidado con estado común para todos los reportes.\nCK_Incidente_Codigo\nCK_Incidente_Origen\nCK_Incidente_Tipo\nCK_Incidente_Urgencia\nCK_Incidente_GPS\nCK_Incidente_Textos\nCK_Incidente_Estado\nCK_Incidente_Validacion\nCK_Incidente_Cierre",
+        "columnIds": [
+          "c_Incidente_id_incidente",
+          "c_Incidente_id_zona",
+          "c_Incidente_id_operador_verificador",
+          "c_Incidente_codigo_referencia",
+          "c_Incidente_origen_alerta",
+          "c_Incidente_tipo_incidente",
+          "c_Incidente_nivel_urgencia",
+          "c_Incidente_latitud",
+          "c_Incidente_longitud",
+          "c_Incidente_direccion_referencia",
+          "c_Incidente_descripcion",
+          "c_Incidente_estado_incidente",
+          "c_Incidente_esta_validado_oficial",
+          "c_Incidente_fecha_hora_creacion",
+          "c_Incidente_fecha_hora_cierre"
+        ],
+        "ui": {
+          "x": 1343.5482,
+          "y": 512.7416,
+          "color": "#2F68A5"
+        }
+      },
+      "t_Incidente_Vehiculo": {
+        "id": "t_Incidente_Vehiculo",
+        "name": "Incidente_Vehiculo",
+        "comment": "Vínculo de la placa con el expediente.",
+        "columnIds": [
+          "c_Incidente_Vehiculo_id_incidente",
+          "c_Incidente_Vehiculo_id_vehiculo"
+        ],
+        "ui": {
+          "x": 1647.9024,
+          "y": -33.0643,
+          "color": "#9A5B26"
+        }
+      },
+      "t_Lectura_ALPR": {
+        "id": "t_Lectura_ALPR",
+        "name": "Lectura_ALPR",
+        "comment": "Captura OCR, confianza y revisión. Una lectura validada puede aportar a un expediente.\nCK_Lectura_ALPR_OCR\nCK_Lectura_ALPR_Confianza\nCK_Lectura_ALPR_Estado\nCK_Lectura_ALPR_Validacion\nCK_Lectura_ALPR_Asociacion",
+        "columnIds": [
+          "c_Lectura_ALPR_id_lectura_alpr",
+          "c_Lectura_ALPR_id_camara_alpr",
+          "c_Lectura_ALPR_id_vehiculo",
+          "c_Lectura_ALPR_id_incidente",
+          "c_Lectura_ALPR_placa_ocr",
+          "c_Lectura_ALPR_nivel_confianza",
+          "c_Lectura_ALPR_estado_validacion",
+          "c_Lectura_ALPR_fecha_hora_lectura",
+          "c_Lectura_ALPR_id_operador_validador",
+          "c_Lectura_ALPR_fecha_hora_validacion"
+        ],
+        "ui": {
+          "x": 2309.6766,
+          "y": 482.9032,
+          "color": "#9A5B26"
+        }
+      },
+      "t_Oficial_Serenazgo": {
+        "id": "t_Oficial_Serenazgo",
+        "name": "Oficial_Serenazgo",
+        "comment": "Perfil del oficial y unidad de turno.\nCK_Oficial_Serenazgo_Placa\nCK_Oficial_Serenazgo_Disponibilidad",
+        "columnIds": [
+          "c_Oficial_Serenazgo_id_oficial",
+          "c_Oficial_Serenazgo_id_usuario",
+          "c_Oficial_Serenazgo_id_unidad",
+          "c_Oficial_Serenazgo_numero_placa_efectivo",
+          "c_Oficial_Serenazgo_estado_disponibilidad"
+        ],
+        "ui": {
+          "x": 425,
+          "y": 635,
+          "color": "#287D77"
+        }
+      },
+      "t_Operador": {
+        "id": "t_Operador",
+        "name": "Operador",
+        "comment": "Perfil del operador.\nCK_Operador_Codigo",
+        "columnIds": [
+          "c_Operador_id_operador",
+          "c_Operador_id_usuario",
+          "c_Operador_codigo_operador"
+        ],
+        "ui": {
+          "x": 457.258,
+          "y": 377.2578,
+          "color": "#287D77"
+        }
+      },
+      "t_Reporte": {
+        "id": "t_Reporte",
+        "name": "Reporte",
+        "comment": "Aviso individual. Su expediente se enlaza durante la consolidación.\nCK_Reporte_Canal\nCK_Reporte_Descripcion\nCK_Reporte_GPS",
+        "columnIds": [
+          "c_Reporte_id_reporte",
+          "c_Reporte_id_ciudadano",
+          "c_Reporte_id_incidente",
+          "c_Reporte_es_anonimo",
+          "c_Reporte_canal_reporte",
+          "c_Reporte_descripcion",
+          "c_Reporte_latitud",
+          "c_Reporte_longitud",
+          "c_Reporte_fecha_hora_reporte"
+        ],
+        "ui": {
+          "x": 977.2592,
+          "y": -28.4676,
+          "color": "#2F68A5"
+        }
+      },
+      "t_Solicitud_Refuerzo": {
+        "id": "t_Solicitud_Refuerzo",
+        "name": "Solicitud_Refuerzo",
+        "comment": "Pedido previo a un despacho adicional, con origen, punto y destino.\nCK_Solicitud_Refuerzo_Destino\nCK_Solicitud_Refuerzo_GPS\nCK_Solicitud_Refuerzo_Despacho\nUX_Solicitud_Refuerzo_Despacho (id_asignacion_refuerzo) WHERE id_asignacion_refuerzo IS NOT NULL",
+        "columnIds": [
+          "c_Solicitud_Refuerzo_id_solicitud_refuerzo",
+          "c_Solicitud_Refuerzo_id_asignacion_solicitante",
+          "c_Solicitud_Refuerzo_id_unidad_destino",
+          "c_Solicitud_Refuerzo_dependencia_destino",
+          "c_Solicitud_Refuerzo_fecha_hora_solicitud",
+          "c_Solicitud_Refuerzo_latitud",
+          "c_Solicitud_Refuerzo_longitud",
+          "c_Solicitud_Refuerzo_id_asignacion_refuerzo"
+        ],
+        "ui": {
+          "x": 331.4587,
+          "y": 1328.9385,
+          "color": "#7556A0"
+        }
+      },
+      "t_Unidad_Serenazgo": {
+        "id": "t_Unidad_Serenazgo",
+        "name": "Unidad_Serenazgo",
+        "comment": "Unidad de patrullaje y ubicación.\nCK_Unidad_Serenazgo_Codigo\nCK_Unidad_Serenazgo_Placa\nCK_Unidad_Serenazgo_Tipo\nCK_Unidad_Serenazgo_Estado\nCK_Unidad_Serenazgo_GPS\nUX_Unidad_Serenazgo_Placa (placa) WHERE placa IS NOT NULL",
+        "columnIds": [
+          "c_Unidad_Serenazgo_id_unidad",
+          "c_Unidad_Serenazgo_codigo_vehiculo",
+          "c_Unidad_Serenazgo_placa",
+          "c_Unidad_Serenazgo_tipo_unidad",
+          "c_Unidad_Serenazgo_estado_operativo",
+          "c_Unidad_Serenazgo_latitud_actual",
+          "c_Unidad_Serenazgo_longitud_actual"
+        ],
+        "ui": {
+          "x": -101.29,
+          "y": 967.9032,
+          "color": "#7556A0"
+        }
+      },
+      "t_Usuario": {
+        "id": "t_Usuario",
+        "name": "Usuario",
+        "comment": "Cuenta de acceso de un ciudadano o integrante de serenazgo.\nCK_Usuario_Dni\nCK_Usuario_Telefono\nCK_Usuario_Nombres\nCK_Usuario_Correo\nCK_Usuario_Hash\nCK_Usuario_Rol\nCK_Usuario_EstadoIntentos",
+        "columnIds": [
+          "c_Usuario_id_usuario",
+          "c_Usuario_dni",
+          "c_Usuario_nombres",
+          "c_Usuario_apellidos",
+          "c_Usuario_telefono",
+          "c_Usuario_correo",
+          "c_Usuario_contrasena",
+          "c_Usuario_tipo_usuario",
+          "c_Usuario_estado_cuenta",
+          "c_Usuario_intentos_fallidos"
+        ],
+        "ui": {
+          "x": -57.4192,
+          "y": 215.3222,
+          "color": "#287D77"
+        }
+      },
+      "t_Vehiculo": {
+        "id": "t_Vehiculo",
+        "name": "Vehiculo",
+        "comment": "Placa canónica y vigilancia vigente.\nCK_Vehiculo_Placa\nCK_Vehiculo_Descriptores\nCK_Vehiculo_Estado\nCK_Vehiculo_Vigilancia",
+        "columnIds": [
+          "c_Vehiculo_id_vehiculo",
+          "c_Vehiculo_placa",
+          "c_Vehiculo_marca",
+          "c_Vehiculo_modelo",
+          "c_Vehiculo_color",
+          "c_Vehiculo_estado_vehiculo",
+          "c_Vehiculo_fecha_registro",
+          "c_Vehiculo_en_vigilancia",
+          "c_Vehiculo_fecha_inicio_vigilancia"
+        ],
+        "ui": {
+          "x": 2315.3201,
+          "y": -144.5161,
+          "color": "#9A5B26"
+        }
+      },
+      "t_Zona_Riesgo": {
+        "id": "t_Zona_Riesgo",
+        "name": "Zona_Riesgo",
+        "comment": "Zona operativa. Las predicciones se conservan en MongoDB.\nCK_Zona_Riesgo_Datos\nCK_Zona_Riesgo_Peligrosidad",
+        "columnIds": [
+          "c_Zona_Riesgo_id_zona",
+          "c_Zona_Riesgo_distrito",
+          "c_Zona_Riesgo_nombre_sector",
+          "c_Zona_Riesgo_nivel_peligrosidad",
+          "c_Zona_Riesgo_poligono_coordenadas"
+        ],
+        "ui": {
+          "x": 1534.6769,
+          "y": 972.58,
+          "color": "#2F68A5"
+        }
+      }
+    },
+    "tableColumnEntities": {
+      "c_Administrador_id_administrador": {
+        "id": "c_Administrador_id_administrador",
+        "tableId": "t_Administrador",
+        "name": "id_administrador",
+        "dataType": "INT",
+        "options": 11
+      },
+      "c_Administrador_id_usuario": {
+        "id": "c_Administrador_id_usuario",
+        "tableId": "t_Administrador",
+        "name": "id_usuario",
+        "dataType": "INT",
+        "options": 12
+      },
+      "c_Administrador_nivel_permisos": {
+        "id": "c_Administrador_nivel_permisos",
+        "tableId": "t_Administrador",
+        "name": "nivel_permisos",
+        "dataType": "VARCHAR(20)",
+        "options": 8
+      },
+      "c_Asignacion_fecha_hora_asignacion": {
+        "id": "c_Asignacion_fecha_hora_asignacion",
+        "tableId": "t_Asignacion",
+        "name": "fecha_hora_asignacion",
+        "dataType": "DATETIME2(0)",
+        "options": 8
+      },
+      "c_Asignacion_fecha_hora_cierre": {
+        "id": "c_Asignacion_fecha_hora_cierre",
+        "tableId": "t_Asignacion",
+        "name": "fecha_hora_cierre",
+        "dataType": "DATETIME2(0)",
+        "options": 0
+      },
+      "c_Asignacion_fecha_hora_llegada": {
+        "id": "c_Asignacion_fecha_hora_llegada",
+        "tableId": "t_Asignacion",
+        "name": "fecha_hora_llegada",
+        "dataType": "DATETIME2(0)",
+        "options": 0
+      },
+      "c_Asignacion_id_asignacion": {
+        "id": "c_Asignacion_id_asignacion",
+        "tableId": "t_Asignacion",
+        "name": "id_asignacion",
+        "dataType": "INT",
+        "options": 11
+      },
+      "c_Asignacion_id_incidente": {
+        "id": "c_Asignacion_id_incidente",
+        "tableId": "t_Asignacion",
+        "name": "id_incidente",
+        "dataType": "INT",
+        "options": 8
+      },
+      "c_Asignacion_id_oficial": {
+        "id": "c_Asignacion_id_oficial",
+        "tableId": "t_Asignacion",
+        "name": "id_oficial",
+        "dataType": "INT",
+        "options": 8
+      },
+      "c_Asignacion_id_operador": {
+        "id": "c_Asignacion_id_operador",
+        "tableId": "t_Asignacion",
+        "name": "id_operador",
+        "dataType": "INT",
+        "options": 8
+      },
+      "c_Asignacion_id_unidad": {
+        "id": "c_Asignacion_id_unidad",
+        "tableId": "t_Asignacion",
+        "name": "id_unidad",
+        "dataType": "INT",
+        "options": 8
+      },
+      "c_Asignacion_observacion_cierre": {
+        "id": "c_Asignacion_observacion_cierre",
+        "tableId": "t_Asignacion",
+        "name": "observacion_cierre",
+        "dataType": "VARCHAR(MAX)",
+        "options": 0
+      },
+      "c_Asignacion_resultado_intervencion": {
+        "id": "c_Asignacion_resultado_intervencion",
+        "tableId": "t_Asignacion",
+        "name": "resultado_intervencion",
+        "dataType": "VARCHAR(20)",
+        "options": 0
+      },
+      "c_Asignacion_tiempo_estimado_min": {
+        "id": "c_Asignacion_tiempo_estimado_min",
+        "tableId": "t_Asignacion",
+        "name": "tiempo_estimado_min",
+        "dataType": "SMALLINT",
+        "options": 0
+      },
+      "c_Asignacion_tipo_asignacion": {
+        "id": "c_Asignacion_tipo_asignacion",
+        "tableId": "t_Asignacion",
+        "name": "tipo_asignacion",
+        "dataType": "VARCHAR(20)",
+        "default": "'Principal'",
+        "options": 8
+      },
+      "c_Camara_ALPR_codigo_camara": {
+        "id": "c_Camara_ALPR_codigo_camara",
+        "tableId": "t_Camara_ALPR",
+        "name": "codigo_camara",
+        "dataType": "VARCHAR(20)",
+        "options": 12
+      },
+      "c_Camara_ALPR_estado_camara": {
+        "id": "c_Camara_ALPR_estado_camara",
+        "tableId": "t_Camara_ALPR",
+        "name": "estado_camara",
+        "dataType": "VARCHAR(20)",
+        "default": "'Activa'",
+        "options": 8
+      },
+      "c_Camara_ALPR_id_camara_alpr": {
+        "id": "c_Camara_ALPR_id_camara_alpr",
+        "tableId": "t_Camara_ALPR",
+        "name": "id_camara_alpr",
+        "dataType": "INT",
+        "options": 11
+      },
+      "c_Camara_ALPR_id_zona": {
+        "id": "c_Camara_ALPR_id_zona",
+        "tableId": "t_Camara_ALPR",
+        "name": "id_zona",
+        "dataType": "INT",
+        "options": 8
+      },
+      "c_Camara_ALPR_latitud": {
+        "id": "c_Camara_ALPR_latitud",
+        "tableId": "t_Camara_ALPR",
+        "name": "latitud",
+        "dataType": "DECIMAL(9,6)",
+        "options": 8
+      },
+      "c_Camara_ALPR_longitud": {
+        "id": "c_Camara_ALPR_longitud",
+        "tableId": "t_Camara_ALPR",
+        "name": "longitud",
+        "dataType": "DECIMAL(9,6)",
+        "options": 8
+      },
+      "c_Camara_ALPR_ubicacion_referencia": {
+        "id": "c_Camara_ALPR_ubicacion_referencia",
+        "tableId": "t_Camara_ALPR",
+        "name": "ubicacion_referencia",
+        "dataType": "VARCHAR(150)",
+        "options": 8
+      },
+      "c_Ciudadano_es_anonimo_por_defecto": {
+        "id": "c_Ciudadano_es_anonimo_por_defecto",
+        "tableId": "t_Ciudadano",
+        "name": "es_anonimo_por_defecto",
+        "dataType": "BIT",
+        "default": "0",
+        "options": 8
+      },
+      "c_Ciudadano_id_ciudadano": {
+        "id": "c_Ciudadano_id_ciudadano",
+        "tableId": "t_Ciudadano",
+        "name": "id_ciudadano",
+        "dataType": "INT",
+        "options": 11
+      },
+      "c_Ciudadano_id_usuario": {
+        "id": "c_Ciudadano_id_usuario",
+        "tableId": "t_Ciudadano",
+        "name": "id_usuario",
+        "dataType": "INT",
+        "options": 12
+      },
+      "c_Ciudadano_recibir_notificaciones": {
+        "id": "c_Ciudadano_recibir_notificaciones",
+        "tableId": "t_Ciudadano",
+        "name": "recibir_notificaciones",
+        "dataType": "BIT",
+        "default": "1",
+        "options": 8
+      },
+      "c_Configuracion_Sistema_clave_parametro": {
+        "id": "c_Configuracion_Sistema_clave_parametro",
+        "tableId": "t_Configuracion_Sistema",
+        "name": "clave_parametro",
+        "dataType": "VARCHAR(50)",
+        "options": 12
+      },
+      "c_Configuracion_Sistema_descripcion": {
+        "id": "c_Configuracion_Sistema_descripcion",
+        "tableId": "t_Configuracion_Sistema",
+        "name": "descripcion",
+        "dataType": "VARCHAR(200)",
+        "options": 0
+      },
+      "c_Configuracion_Sistema_fecha_ultima_modificacion": {
+        "id": "c_Configuracion_Sistema_fecha_ultima_modificacion",
+        "tableId": "t_Configuracion_Sistema",
+        "name": "fecha_ultima_modificacion",
+        "dataType": "DATETIME2(0)",
+        "options": 8
+      },
+      "c_Configuracion_Sistema_id_administrador": {
+        "id": "c_Configuracion_Sistema_id_administrador",
+        "tableId": "t_Configuracion_Sistema",
+        "name": "id_administrador",
+        "dataType": "INT",
+        "options": 8
+      },
+      "c_Configuracion_Sistema_id_configuracion": {
+        "id": "c_Configuracion_Sistema_id_configuracion",
+        "tableId": "t_Configuracion_Sistema",
+        "name": "id_configuracion",
+        "dataType": "INT",
+        "options": 11
+      },
+      "c_Configuracion_Sistema_valor_parametro": {
+        "id": "c_Configuracion_Sistema_valor_parametro",
+        "tableId": "t_Configuracion_Sistema",
+        "name": "valor_parametro",
+        "dataType": "VARCHAR(100)",
+        "options": 8
+      },
+      "c_Evidencia_estado_aprobacion": {
+        "id": "c_Evidencia_estado_aprobacion",
+        "tableId": "t_Evidencia",
+        "name": "estado_aprobacion",
+        "dataType": "VARCHAR(20)",
+        "default": "'Pendiente'",
+        "options": 8
+      },
+      "c_Evidencia_etapa_registro": {
+        "id": "c_Evidencia_etapa_registro",
+        "tableId": "t_Evidencia",
+        "name": "etapa_registro",
+        "dataType": "VARCHAR(20)",
+        "default": "'Reporte'",
+        "options": 8
+      },
+      "c_Evidencia_fecha_hora_moderacion": {
+        "id": "c_Evidencia_fecha_hora_moderacion",
+        "tableId": "t_Evidencia",
+        "name": "fecha_hora_moderacion",
+        "dataType": "DATETIME2(0)",
+        "options": 0
+      },
+      "c_Evidencia_fecha_hora_subida": {
+        "id": "c_Evidencia_fecha_hora_subida",
+        "tableId": "t_Evidencia",
+        "name": "fecha_hora_subida",
+        "dataType": "DATETIME2(0)",
+        "options": 8
+      },
+      "c_Evidencia_id_evidencia": {
+        "id": "c_Evidencia_id_evidencia",
+        "tableId": "t_Evidencia",
+        "name": "id_evidencia",
+        "dataType": "INT",
+        "options": 11
+      },
+      "c_Evidencia_id_incidente": {
+        "id": "c_Evidencia_id_incidente",
+        "tableId": "t_Evidencia",
+        "name": "id_incidente",
+        "dataType": "INT",
+        "options": 0
+      },
+      "c_Evidencia_id_operador_moderador": {
+        "id": "c_Evidencia_id_operador_moderador",
+        "tableId": "t_Evidencia",
+        "name": "id_operador_moderador",
+        "dataType": "INT",
+        "options": 0
+      },
+      "c_Evidencia_id_reporte": {
+        "id": "c_Evidencia_id_reporte",
+        "tableId": "t_Evidencia",
+        "name": "id_reporte",
+        "dataType": "INT",
+        "options": 0
+      },
+      "c_Evidencia_tipo_archivo": {
+        "id": "c_Evidencia_tipo_archivo",
+        "tableId": "t_Evidencia",
+        "name": "tipo_archivo",
+        "dataType": "VARCHAR(20)",
+        "options": 8
+      },
+      "c_Evidencia_url_archivo": {
+        "id": "c_Evidencia_url_archivo",
+        "tableId": "t_Evidencia",
+        "name": "url_archivo",
+        "dataType": "VARCHAR(255)",
+        "options": 8
+      },
+      "c_Evidencia_url_publica": {
+        "id": "c_Evidencia_url_publica",
+        "tableId": "t_Evidencia",
+        "name": "url_publica",
+        "dataType": "VARCHAR(255)",
+        "options": 0
+      },
+      "c_Incidente_codigo_referencia": {
+        "id": "c_Incidente_codigo_referencia",
+        "tableId": "t_Incidente",
+        "name": "codigo_referencia",
+        "dataType": "VARCHAR(20)",
+        "options": 12
+      },
+      "c_Incidente_descripcion": {
+        "id": "c_Incidente_descripcion",
+        "tableId": "t_Incidente",
+        "name": "descripcion",
+        "dataType": "VARCHAR(MAX)",
+        "options": 0
+      },
+      "c_Incidente_direccion_referencia": {
+        "id": "c_Incidente_direccion_referencia",
+        "tableId": "t_Incidente",
+        "name": "direccion_referencia",
+        "dataType": "VARCHAR(200)",
+        "options": 0
+      },
+      "c_Incidente_esta_validado_oficial": {
+        "id": "c_Incidente_esta_validado_oficial",
+        "tableId": "t_Incidente",
+        "name": "esta_validado_oficial",
+        "dataType": "BIT",
+        "default": "0",
+        "options": 8
+      },
+      "c_Incidente_estado_incidente": {
+        "id": "c_Incidente_estado_incidente",
+        "tableId": "t_Incidente",
+        "name": "estado_incidente",
+        "dataType": "VARCHAR(25)",
+        "default": "'Pendiente'",
+        "options": 8
+      },
+      "c_Incidente_fecha_hora_cierre": {
+        "id": "c_Incidente_fecha_hora_cierre",
+        "tableId": "t_Incidente",
+        "name": "fecha_hora_cierre",
+        "dataType": "DATETIME2(0)",
+        "options": 0
+      },
+      "c_Incidente_fecha_hora_creacion": {
+        "id": "c_Incidente_fecha_hora_creacion",
+        "tableId": "t_Incidente",
+        "name": "fecha_hora_creacion",
+        "dataType": "DATETIME2(0)",
+        "options": 8
+      },
+      "c_Incidente_id_incidente": {
+        "id": "c_Incidente_id_incidente",
+        "tableId": "t_Incidente",
+        "name": "id_incidente",
+        "dataType": "INT",
+        "options": 11
+      },
+      "c_Incidente_id_operador_verificador": {
+        "id": "c_Incidente_id_operador_verificador",
+        "tableId": "t_Incidente",
+        "name": "id_operador_verificador",
+        "dataType": "INT",
+        "options": 0
+      },
+      "c_Incidente_id_zona": {
+        "id": "c_Incidente_id_zona",
+        "tableId": "t_Incidente",
+        "name": "id_zona",
+        "dataType": "INT",
+        "options": 8
+      },
+      "c_Incidente_latitud": {
+        "id": "c_Incidente_latitud",
+        "tableId": "t_Incidente",
+        "name": "latitud",
+        "dataType": "DECIMAL(9,6)",
+        "options": 8
+      },
+      "c_Incidente_longitud": {
+        "id": "c_Incidente_longitud",
+        "tableId": "t_Incidente",
+        "name": "longitud",
+        "dataType": "DECIMAL(9,6)",
+        "options": 8
+      },
+      "c_Incidente_nivel_urgencia": {
+        "id": "c_Incidente_nivel_urgencia",
+        "tableId": "t_Incidente",
+        "name": "nivel_urgencia",
+        "dataType": "VARCHAR(20)",
+        "options": 8
+      },
+      "c_Incidente_origen_alerta": {
+        "id": "c_Incidente_origen_alerta",
+        "tableId": "t_Incidente",
+        "name": "origen_alerta",
+        "dataType": "VARCHAR(20)",
+        "default": "'ReporteVecinal'",
+        "options": 8
+      },
+      "c_Incidente_tipo_incidente": {
+        "id": "c_Incidente_tipo_incidente",
+        "tableId": "t_Incidente",
+        "name": "tipo_incidente",
+        "dataType": "VARCHAR(50)",
+        "options": 8
+      },
+      "c_Incidente_Vehiculo_id_incidente": {
+        "id": "c_Incidente_Vehiculo_id_incidente",
+        "tableId": "t_Incidente_Vehiculo",
+        "name": "id_incidente",
+        "dataType": "INT",
+        "options": 10
+      },
+      "c_Incidente_Vehiculo_id_vehiculo": {
+        "id": "c_Incidente_Vehiculo_id_vehiculo",
+        "tableId": "t_Incidente_Vehiculo",
+        "name": "id_vehiculo",
+        "dataType": "INT",
+        "options": 10
+      },
+      "c_Lectura_ALPR_estado_validacion": {
+        "id": "c_Lectura_ALPR_estado_validacion",
+        "tableId": "t_Lectura_ALPR",
+        "name": "estado_validacion",
+        "dataType": "VARCHAR(20)",
+        "default": "'Pendiente'",
+        "options": 8
+      },
+      "c_Lectura_ALPR_fecha_hora_lectura": {
+        "id": "c_Lectura_ALPR_fecha_hora_lectura",
+        "tableId": "t_Lectura_ALPR",
+        "name": "fecha_hora_lectura",
+        "dataType": "DATETIME2(0)",
+        "options": 8
+      },
+      "c_Lectura_ALPR_fecha_hora_validacion": {
+        "id": "c_Lectura_ALPR_fecha_hora_validacion",
+        "tableId": "t_Lectura_ALPR",
+        "name": "fecha_hora_validacion",
+        "dataType": "DATETIME2(0)",
+        "options": 0
+      },
+      "c_Lectura_ALPR_id_camara_alpr": {
+        "id": "c_Lectura_ALPR_id_camara_alpr",
+        "tableId": "t_Lectura_ALPR",
+        "name": "id_camara_alpr",
+        "dataType": "INT",
+        "options": 8
+      },
+      "c_Lectura_ALPR_id_incidente": {
+        "id": "c_Lectura_ALPR_id_incidente",
+        "tableId": "t_Lectura_ALPR",
+        "name": "id_incidente",
+        "dataType": "INT",
+        "options": 0
+      },
+      "c_Lectura_ALPR_id_lectura_alpr": {
+        "id": "c_Lectura_ALPR_id_lectura_alpr",
+        "tableId": "t_Lectura_ALPR",
+        "name": "id_lectura_alpr",
+        "dataType": "INT",
+        "options": 11
+      },
+      "c_Lectura_ALPR_id_operador_validador": {
+        "id": "c_Lectura_ALPR_id_operador_validador",
+        "tableId": "t_Lectura_ALPR",
+        "name": "id_operador_validador",
+        "dataType": "INT",
+        "options": 0
+      },
+      "c_Lectura_ALPR_id_vehiculo": {
+        "id": "c_Lectura_ALPR_id_vehiculo",
+        "tableId": "t_Lectura_ALPR",
+        "name": "id_vehiculo",
+        "dataType": "INT",
+        "options": 0
+      },
+      "c_Lectura_ALPR_nivel_confianza": {
+        "id": "c_Lectura_ALPR_nivel_confianza",
+        "tableId": "t_Lectura_ALPR",
+        "name": "nivel_confianza",
+        "dataType": "DECIMAL(5,2)",
+        "options": 8
+      },
+      "c_Lectura_ALPR_placa_ocr": {
+        "id": "c_Lectura_ALPR_placa_ocr",
+        "tableId": "t_Lectura_ALPR",
+        "name": "placa_ocr",
+        "dataType": "NVARCHAR(40)",
+        "options": 8
+      },
+      "c_Oficial_Serenazgo_estado_disponibilidad": {
+        "id": "c_Oficial_Serenazgo_estado_disponibilidad",
+        "tableId": "t_Oficial_Serenazgo",
+        "name": "estado_disponibilidad",
+        "dataType": "VARCHAR(20)",
+        "default": "'Disponible'",
+        "options": 8
+      },
+      "c_Oficial_Serenazgo_id_oficial": {
+        "id": "c_Oficial_Serenazgo_id_oficial",
+        "tableId": "t_Oficial_Serenazgo",
+        "name": "id_oficial",
+        "dataType": "INT",
+        "options": 11
+      },
+      "c_Oficial_Serenazgo_id_unidad": {
+        "id": "c_Oficial_Serenazgo_id_unidad",
+        "tableId": "t_Oficial_Serenazgo",
+        "name": "id_unidad",
+        "dataType": "INT",
+        "options": 0
+      },
+      "c_Oficial_Serenazgo_id_usuario": {
+        "id": "c_Oficial_Serenazgo_id_usuario",
+        "tableId": "t_Oficial_Serenazgo",
+        "name": "id_usuario",
+        "dataType": "INT",
+        "options": 12
+      },
+      "c_Oficial_Serenazgo_numero_placa_efectivo": {
+        "id": "c_Oficial_Serenazgo_numero_placa_efectivo",
+        "tableId": "t_Oficial_Serenazgo",
+        "name": "numero_placa_efectivo",
+        "dataType": "VARCHAR(20)",
+        "options": 12
+      },
+      "c_Operador_codigo_operador": {
+        "id": "c_Operador_codigo_operador",
+        "tableId": "t_Operador",
+        "name": "codigo_operador",
+        "dataType": "VARCHAR(20)",
+        "options": 12
+      },
+      "c_Operador_id_operador": {
+        "id": "c_Operador_id_operador",
+        "tableId": "t_Operador",
+        "name": "id_operador",
+        "dataType": "INT",
+        "options": 11
+      },
+      "c_Operador_id_usuario": {
+        "id": "c_Operador_id_usuario",
+        "tableId": "t_Operador",
+        "name": "id_usuario",
+        "dataType": "INT",
+        "options": 12
+      },
+      "c_Reporte_canal_reporte": {
+        "id": "c_Reporte_canal_reporte",
+        "tableId": "t_Reporte",
+        "name": "canal_reporte",
+        "dataType": "VARCHAR(20)",
+        "default": "'ReporteVecinal'",
+        "options": 8
+      },
+      "c_Reporte_descripcion": {
+        "id": "c_Reporte_descripcion",
+        "tableId": "t_Reporte",
+        "name": "descripcion",
+        "dataType": "VARCHAR(MAX)",
+        "options": 0
+      },
+      "c_Reporte_es_anonimo": {
+        "id": "c_Reporte_es_anonimo",
+        "tableId": "t_Reporte",
+        "name": "es_anonimo",
+        "dataType": "BIT",
+        "default": "0",
+        "options": 8
+      },
+      "c_Reporte_fecha_hora_reporte": {
+        "id": "c_Reporte_fecha_hora_reporte",
+        "tableId": "t_Reporte",
+        "name": "fecha_hora_reporte",
+        "dataType": "DATETIME2(0)",
+        "default": "SYSUTCDATETIME()",
+        "options": 8
+      },
+      "c_Reporte_id_ciudadano": {
+        "id": "c_Reporte_id_ciudadano",
+        "tableId": "t_Reporte",
+        "name": "id_ciudadano",
+        "dataType": "INT",
+        "options": 8
+      },
+      "c_Reporte_id_incidente": {
+        "id": "c_Reporte_id_incidente",
+        "tableId": "t_Reporte",
+        "name": "id_incidente",
+        "dataType": "INT",
+        "options": 0
+      },
+      "c_Reporte_id_reporte": {
+        "id": "c_Reporte_id_reporte",
+        "tableId": "t_Reporte",
+        "name": "id_reporte",
+        "dataType": "INT",
+        "options": 11
+      },
+      "c_Reporte_latitud": {
+        "id": "c_Reporte_latitud",
+        "tableId": "t_Reporte",
+        "name": "latitud",
+        "dataType": "DECIMAL(9,6)",
+        "options": 8
+      },
+      "c_Reporte_longitud": {
+        "id": "c_Reporte_longitud",
+        "tableId": "t_Reporte",
+        "name": "longitud",
+        "dataType": "DECIMAL(9,6)",
+        "options": 8
+      },
+      "c_Solicitud_Refuerzo_dependencia_destino": {
+        "id": "c_Solicitud_Refuerzo_dependencia_destino",
+        "tableId": "t_Solicitud_Refuerzo",
+        "name": "dependencia_destino",
+        "dataType": "VARCHAR(100)",
+        "options": 0
+      },
+      "c_Solicitud_Refuerzo_fecha_hora_solicitud": {
+        "id": "c_Solicitud_Refuerzo_fecha_hora_solicitud",
+        "tableId": "t_Solicitud_Refuerzo",
+        "name": "fecha_hora_solicitud",
+        "dataType": "DATETIME2(0)",
+        "default": "SYSUTCDATETIME()",
+        "options": 8
+      },
+      "c_Solicitud_Refuerzo_id_asignacion_refuerzo": {
+        "id": "c_Solicitud_Refuerzo_id_asignacion_refuerzo",
+        "tableId": "t_Solicitud_Refuerzo",
+        "name": "id_asignacion_refuerzo",
+        "dataType": "INT",
+        "options": 0
+      },
+      "c_Solicitud_Refuerzo_id_asignacion_solicitante": {
+        "id": "c_Solicitud_Refuerzo_id_asignacion_solicitante",
+        "tableId": "t_Solicitud_Refuerzo",
+        "name": "id_asignacion_solicitante",
+        "dataType": "INT",
+        "options": 8
+      },
+      "c_Solicitud_Refuerzo_id_solicitud_refuerzo": {
+        "id": "c_Solicitud_Refuerzo_id_solicitud_refuerzo",
+        "tableId": "t_Solicitud_Refuerzo",
+        "name": "id_solicitud_refuerzo",
+        "dataType": "INT",
+        "options": 11
+      },
+      "c_Solicitud_Refuerzo_id_unidad_destino": {
+        "id": "c_Solicitud_Refuerzo_id_unidad_destino",
+        "tableId": "t_Solicitud_Refuerzo",
+        "name": "id_unidad_destino",
+        "dataType": "INT",
+        "options": 0
+      },
+      "c_Solicitud_Refuerzo_latitud": {
+        "id": "c_Solicitud_Refuerzo_latitud",
+        "tableId": "t_Solicitud_Refuerzo",
+        "name": "latitud",
+        "dataType": "DECIMAL(9,6)",
+        "options": 8
+      },
+      "c_Solicitud_Refuerzo_longitud": {
+        "id": "c_Solicitud_Refuerzo_longitud",
+        "tableId": "t_Solicitud_Refuerzo",
+        "name": "longitud",
+        "dataType": "DECIMAL(9,6)",
+        "options": 8
+      },
+      "c_Unidad_Serenazgo_codigo_vehiculo": {
+        "id": "c_Unidad_Serenazgo_codigo_vehiculo",
+        "tableId": "t_Unidad_Serenazgo",
+        "name": "codigo_vehiculo",
+        "dataType": "VARCHAR(20)",
+        "options": 12
+      },
+      "c_Unidad_Serenazgo_estado_operativo": {
+        "id": "c_Unidad_Serenazgo_estado_operativo",
+        "tableId": "t_Unidad_Serenazgo",
+        "name": "estado_operativo",
+        "dataType": "VARCHAR(20)",
+        "default": "'Disponible'",
+        "options": 8
+      },
+      "c_Unidad_Serenazgo_id_unidad": {
+        "id": "c_Unidad_Serenazgo_id_unidad",
+        "tableId": "t_Unidad_Serenazgo",
+        "name": "id_unidad",
+        "dataType": "INT",
+        "options": 11
+      },
+      "c_Unidad_Serenazgo_latitud_actual": {
+        "id": "c_Unidad_Serenazgo_latitud_actual",
+        "tableId": "t_Unidad_Serenazgo",
+        "name": "latitud_actual",
+        "dataType": "DECIMAL(9,6)",
+        "options": 0
+      },
+      "c_Unidad_Serenazgo_longitud_actual": {
+        "id": "c_Unidad_Serenazgo_longitud_actual",
+        "tableId": "t_Unidad_Serenazgo",
+        "name": "longitud_actual",
+        "dataType": "DECIMAL(9,6)",
+        "options": 0
+      },
+      "c_Unidad_Serenazgo_placa": {
+        "id": "c_Unidad_Serenazgo_placa",
+        "tableId": "t_Unidad_Serenazgo",
+        "name": "placa",
+        "dataType": "VARCHAR(10)",
+        "options": 0
+      },
+      "c_Unidad_Serenazgo_tipo_unidad": {
+        "id": "c_Unidad_Serenazgo_tipo_unidad",
+        "tableId": "t_Unidad_Serenazgo",
+        "name": "tipo_unidad",
+        "dataType": "VARCHAR(30)",
+        "options": 8
+      },
+      "c_Usuario_apellidos": {
+        "id": "c_Usuario_apellidos",
+        "tableId": "t_Usuario",
+        "name": "apellidos",
+        "dataType": "VARCHAR(100)",
+        "options": 8
+      },
+      "c_Usuario_contrasena": {
+        "id": "c_Usuario_contrasena",
+        "tableId": "t_Usuario",
+        "name": "contrasena",
+        "dataType": "VARCHAR(255)",
+        "options": 8
+      },
+      "c_Usuario_correo": {
+        "id": "c_Usuario_correo",
+        "tableId": "t_Usuario",
+        "name": "correo",
+        "dataType": "VARCHAR(100)",
+        "options": 12
+      },
+      "c_Usuario_dni": {
+        "id": "c_Usuario_dni",
+        "tableId": "t_Usuario",
+        "name": "dni",
+        "dataType": "CHAR(8)",
+        "options": 12
+      },
+      "c_Usuario_estado_cuenta": {
+        "id": "c_Usuario_estado_cuenta",
+        "tableId": "t_Usuario",
+        "name": "estado_cuenta",
+        "dataType": "VARCHAR(20)",
+        "default": "'Activo'",
+        "options": 8
+      },
+      "c_Usuario_id_usuario": {
+        "id": "c_Usuario_id_usuario",
+        "tableId": "t_Usuario",
+        "name": "id_usuario",
+        "dataType": "INT",
+        "options": 11
+      },
+      "c_Usuario_intentos_fallidos": {
+        "id": "c_Usuario_intentos_fallidos",
+        "tableId": "t_Usuario",
+        "name": "intentos_fallidos",
+        "dataType": "TINYINT",
+        "default": "0",
+        "options": 8
+      },
+      "c_Usuario_nombres": {
+        "id": "c_Usuario_nombres",
+        "tableId": "t_Usuario",
+        "name": "nombres",
+        "dataType": "VARCHAR(100)",
+        "options": 8
+      },
+      "c_Usuario_telefono": {
+        "id": "c_Usuario_telefono",
+        "tableId": "t_Usuario",
+        "name": "telefono",
+        "dataType": "CHAR(9)",
+        "options": 0
+      },
+      "c_Usuario_tipo_usuario": {
+        "id": "c_Usuario_tipo_usuario",
+        "tableId": "t_Usuario",
+        "name": "tipo_usuario",
+        "dataType": "VARCHAR(20)",
+        "options": 8
+      },
+      "c_Vehiculo_color": {
+        "id": "c_Vehiculo_color",
+        "tableId": "t_Vehiculo",
+        "name": "color",
+        "dataType": "VARCHAR(30)",
+        "options": 0
+      },
+      "c_Vehiculo_en_vigilancia": {
+        "id": "c_Vehiculo_en_vigilancia",
+        "tableId": "t_Vehiculo",
+        "name": "en_vigilancia",
+        "dataType": "BIT",
+        "default": "0",
+        "options": 8
+      },
+      "c_Vehiculo_estado_vehiculo": {
+        "id": "c_Vehiculo_estado_vehiculo",
+        "tableId": "t_Vehiculo",
+        "name": "estado_vehiculo",
+        "dataType": "VARCHAR(20)",
+        "default": "'SinRegistro'",
+        "options": 8
+      },
+      "c_Vehiculo_fecha_inicio_vigilancia": {
+        "id": "c_Vehiculo_fecha_inicio_vigilancia",
+        "tableId": "t_Vehiculo",
+        "name": "fecha_inicio_vigilancia",
+        "dataType": "DATETIME2(0)",
+        "options": 0
+      },
+      "c_Vehiculo_fecha_registro": {
+        "id": "c_Vehiculo_fecha_registro",
+        "tableId": "t_Vehiculo",
+        "name": "fecha_registro",
+        "dataType": "DATETIME2(0)",
+        "options": 8
+      },
+      "c_Vehiculo_id_vehiculo": {
+        "id": "c_Vehiculo_id_vehiculo",
+        "tableId": "t_Vehiculo",
+        "name": "id_vehiculo",
+        "dataType": "INT",
+        "options": 11
+      },
+      "c_Vehiculo_marca": {
+        "id": "c_Vehiculo_marca",
+        "tableId": "t_Vehiculo",
+        "name": "marca",
+        "dataType": "VARCHAR(40)",
+        "options": 0
+      },
+      "c_Vehiculo_modelo": {
+        "id": "c_Vehiculo_modelo",
+        "tableId": "t_Vehiculo",
+        "name": "modelo",
+        "dataType": "VARCHAR(40)",
+        "options": 0
+      },
+      "c_Vehiculo_placa": {
+        "id": "c_Vehiculo_placa",
+        "tableId": "t_Vehiculo",
+        "name": "placa",
+        "dataType": "VARCHAR(10)",
+        "options": 12
+      },
+      "c_Zona_Riesgo_distrito": {
+        "id": "c_Zona_Riesgo_distrito",
+        "tableId": "t_Zona_Riesgo",
+        "name": "distrito",
+        "dataType": "VARCHAR(60)",
+        "options": 8
+      },
+      "c_Zona_Riesgo_id_zona": {
+        "id": "c_Zona_Riesgo_id_zona",
+        "tableId": "t_Zona_Riesgo",
+        "name": "id_zona",
+        "dataType": "INT",
+        "options": 11
+      },
+      "c_Zona_Riesgo_nivel_peligrosidad": {
+        "id": "c_Zona_Riesgo_nivel_peligrosidad",
+        "tableId": "t_Zona_Riesgo",
+        "name": "nivel_peligrosidad",
+        "dataType": "VARCHAR(20)",
+        "options": 8
+      },
+      "c_Zona_Riesgo_nombre_sector": {
+        "id": "c_Zona_Riesgo_nombre_sector",
+        "tableId": "t_Zona_Riesgo",
+        "name": "nombre_sector",
+        "dataType": "VARCHAR(100)",
+        "options": 8
+      },
+      "c_Zona_Riesgo_poligono_coordenadas": {
+        "id": "c_Zona_Riesgo_poligono_coordenadas",
+        "tableId": "t_Zona_Riesgo",
+        "name": "poligono_coordenadas",
+        "dataType": "VARCHAR(MAX)",
+        "options": 8
+      }
+    },
+    "relationshipEntities": {
+      "r_FK_Administrador_Usuario": {
+        "id": "r_FK_Administrador_Usuario",
+        "relationshipType": 2,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Usuario",
+          "columnIds": [
+            "c_Usuario_id_usuario"
+          ]
+        },
+        "end": {
+          "tableId": "t_Administrador",
+          "columnIds": [
+            "c_Administrador_id_usuario"
+          ]
+        }
+      },
+      "r_FK_Asignacion_Incidente": {
+        "id": "r_FK_Asignacion_Incidente",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Incidente",
+          "columnIds": [
+            "c_Incidente_id_incidente"
+          ]
+        },
+        "end": {
+          "tableId": "t_Asignacion",
+          "columnIds": [
+            "c_Asignacion_id_incidente"
+          ]
+        }
+      },
+      "r_FK_Asignacion_Oficial": {
+        "id": "r_FK_Asignacion_Oficial",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Oficial_Serenazgo",
+          "columnIds": [
+            "c_Oficial_Serenazgo_id_oficial"
+          ]
+        },
+        "end": {
+          "tableId": "t_Asignacion",
+          "columnIds": [
+            "c_Asignacion_id_oficial"
+          ]
+        }
+      },
+      "r_FK_Asignacion_Operador": {
+        "id": "r_FK_Asignacion_Operador",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Operador",
+          "columnIds": [
+            "c_Operador_id_operador"
+          ]
+        },
+        "end": {
+          "tableId": "t_Asignacion",
+          "columnIds": [
+            "c_Asignacion_id_operador"
+          ]
+        }
+      },
+      "r_FK_Asignacion_Unidad": {
+        "id": "r_FK_Asignacion_Unidad",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Unidad_Serenazgo",
+          "columnIds": [
+            "c_Unidad_Serenazgo_id_unidad"
+          ]
+        },
+        "end": {
+          "tableId": "t_Asignacion",
+          "columnIds": [
+            "c_Asignacion_id_unidad"
+          ]
+        }
+      },
+      "r_FK_Camara_Zona": {
+        "id": "r_FK_Camara_Zona",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Zona_Riesgo",
+          "columnIds": [
+            "c_Zona_Riesgo_id_zona"
+          ]
+        },
+        "end": {
+          "tableId": "t_Camara_ALPR",
+          "columnIds": [
+            "c_Camara_ALPR_id_zona"
+          ]
+        }
+      },
+      "r_FK_Ciudadano_Usuario": {
+        "id": "r_FK_Ciudadano_Usuario",
+        "relationshipType": 2,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Usuario",
+          "columnIds": [
+            "c_Usuario_id_usuario"
+          ]
+        },
+        "end": {
+          "tableId": "t_Ciudadano",
+          "columnIds": [
+            "c_Ciudadano_id_usuario"
+          ]
+        }
+      },
+      "r_FK_Config_Administrador": {
+        "id": "r_FK_Config_Administrador",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Administrador",
+          "columnIds": [
+            "c_Administrador_id_administrador"
+          ]
+        },
+        "end": {
+          "tableId": "t_Configuracion_Sistema",
+          "columnIds": [
+            "c_Configuracion_Sistema_id_administrador"
+          ]
+        }
+      },
+      "r_FK_Evidencia_Incidente": {
+        "id": "r_FK_Evidencia_Incidente",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Incidente",
+          "columnIds": [
+            "c_Incidente_id_incidente"
+          ]
+        },
+        "end": {
+          "tableId": "t_Evidencia",
+          "columnIds": [
+            "c_Evidencia_id_incidente"
+          ]
+        }
+      },
+      "r_FK_Evidencia_Moderador": {
+        "id": "r_FK_Evidencia_Moderador",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Operador",
+          "columnIds": [
+            "c_Operador_id_operador"
+          ]
+        },
+        "end": {
+          "tableId": "t_Evidencia",
+          "columnIds": [
+            "c_Evidencia_id_operador_moderador"
+          ]
+        }
+      },
+      "r_FK_Evidencia_Reporte": {
+        "id": "r_FK_Evidencia_Reporte",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Reporte",
+          "columnIds": [
+            "c_Reporte_id_reporte"
+          ]
+        },
+        "end": {
+          "tableId": "t_Evidencia",
+          "columnIds": [
+            "c_Evidencia_id_reporte"
+          ]
+        }
+      },
+      "r_FK_Incidente_Operador": {
+        "id": "r_FK_Incidente_Operador",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Operador",
+          "columnIds": [
+            "c_Operador_id_operador"
+          ]
+        },
+        "end": {
+          "tableId": "t_Incidente",
+          "columnIds": [
+            "c_Incidente_id_operador_verificador"
+          ]
+        }
+      },
+      "r_FK_Incidente_Vehiculo_Incidente": {
+        "id": "r_FK_Incidente_Vehiculo_Incidente",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Incidente",
+          "columnIds": [
+            "c_Incidente_id_incidente"
+          ]
+        },
+        "end": {
+          "tableId": "t_Incidente_Vehiculo",
+          "columnIds": [
+            "c_Incidente_Vehiculo_id_incidente"
+          ]
+        }
+      },
+      "r_FK_Incidente_Vehiculo_Vehiculo": {
+        "id": "r_FK_Incidente_Vehiculo_Vehiculo",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Vehiculo",
+          "columnIds": [
+            "c_Vehiculo_id_vehiculo"
+          ]
+        },
+        "end": {
+          "tableId": "t_Incidente_Vehiculo",
+          "columnIds": [
+            "c_Incidente_Vehiculo_id_vehiculo"
+          ]
+        }
+      },
+      "r_FK_Incidente_Zona": {
+        "id": "r_FK_Incidente_Zona",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Zona_Riesgo",
+          "columnIds": [
+            "c_Zona_Riesgo_id_zona"
+          ]
+        },
+        "end": {
+          "tableId": "t_Incidente",
+          "columnIds": [
+            "c_Incidente_id_zona"
+          ]
+        }
+      },
+      "r_FK_Lectura_ALPR_Camara": {
+        "id": "r_FK_Lectura_ALPR_Camara",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Camara_ALPR",
+          "columnIds": [
+            "c_Camara_ALPR_id_camara_alpr"
+          ]
+        },
+        "end": {
+          "tableId": "t_Lectura_ALPR",
+          "columnIds": [
+            "c_Lectura_ALPR_id_camara_alpr"
+          ]
+        }
+      },
+      "r_FK_Lectura_ALPR_Incidente": {
+        "id": "r_FK_Lectura_ALPR_Incidente",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Incidente",
+          "columnIds": [
+            "c_Incidente_id_incidente"
+          ]
+        },
+        "end": {
+          "tableId": "t_Lectura_ALPR",
+          "columnIds": [
+            "c_Lectura_ALPR_id_incidente"
+          ]
+        }
+      },
+      "r_FK_Lectura_ALPR_IncidenteVehiculo": {
+        "id": "r_FK_Lectura_ALPR_IncidenteVehiculo",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Incidente_Vehiculo",
+          "columnIds": [
+            "c_Incidente_Vehiculo_id_incidente",
+            "c_Incidente_Vehiculo_id_vehiculo"
+          ]
+        },
+        "end": {
+          "tableId": "t_Lectura_ALPR",
+          "columnIds": [
+            "c_Lectura_ALPR_id_incidente",
+            "c_Lectura_ALPR_id_vehiculo"
+          ]
+        }
+      },
+      "r_FK_Lectura_ALPR_Operador": {
+        "id": "r_FK_Lectura_ALPR_Operador",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Operador",
+          "columnIds": [
+            "c_Operador_id_operador"
+          ]
+        },
+        "end": {
+          "tableId": "t_Lectura_ALPR",
+          "columnIds": [
+            "c_Lectura_ALPR_id_operador_validador"
+          ]
+        }
+      },
+      "r_FK_Lectura_ALPR_Vehiculo": {
+        "id": "r_FK_Lectura_ALPR_Vehiculo",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Vehiculo",
+          "columnIds": [
+            "c_Vehiculo_id_vehiculo"
+          ]
+        },
+        "end": {
+          "tableId": "t_Lectura_ALPR",
+          "columnIds": [
+            "c_Lectura_ALPR_id_vehiculo"
+          ]
+        }
+      },
+      "r_FK_Oficial_Unidad": {
+        "id": "r_FK_Oficial_Unidad",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Unidad_Serenazgo",
+          "columnIds": [
+            "c_Unidad_Serenazgo_id_unidad"
+          ]
+        },
+        "end": {
+          "tableId": "t_Oficial_Serenazgo",
+          "columnIds": [
+            "c_Oficial_Serenazgo_id_unidad"
+          ]
+        }
+      },
+      "r_FK_Oficial_Usuario": {
+        "id": "r_FK_Oficial_Usuario",
+        "relationshipType": 2,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Usuario",
+          "columnIds": [
+            "c_Usuario_id_usuario"
+          ]
+        },
+        "end": {
+          "tableId": "t_Oficial_Serenazgo",
+          "columnIds": [
+            "c_Oficial_Serenazgo_id_usuario"
+          ]
+        }
+      },
+      "r_FK_Operador_Usuario": {
+        "id": "r_FK_Operador_Usuario",
+        "relationshipType": 2,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Usuario",
+          "columnIds": [
+            "c_Usuario_id_usuario"
+          ]
+        },
+        "end": {
+          "tableId": "t_Operador",
+          "columnIds": [
+            "c_Operador_id_usuario"
+          ]
+        }
+      },
+      "r_FK_Reporte_Ciudadano": {
+        "id": "r_FK_Reporte_Ciudadano",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Ciudadano",
+          "columnIds": [
+            "c_Ciudadano_id_ciudadano"
+          ]
+        },
+        "end": {
+          "tableId": "t_Reporte",
+          "columnIds": [
+            "c_Reporte_id_ciudadano"
+          ]
+        }
+      },
+      "r_FK_Reporte_Incidente": {
+        "id": "r_FK_Reporte_Incidente",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Incidente",
+          "columnIds": [
+            "c_Incidente_id_incidente"
+          ]
+        },
+        "end": {
+          "tableId": "t_Reporte",
+          "columnIds": [
+            "c_Reporte_id_incidente"
+          ]
+        }
+      },
+      "r_FK_Solicitud_Refuerzo_Despacho": {
+        "id": "r_FK_Solicitud_Refuerzo_Despacho",
+        "relationshipType": 2,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Asignacion",
+          "columnIds": [
+            "c_Asignacion_id_asignacion"
+          ]
+        },
+        "end": {
+          "tableId": "t_Solicitud_Refuerzo",
+          "columnIds": [
+            "c_Solicitud_Refuerzo_id_asignacion_refuerzo"
+          ]
+        }
+      },
+      "r_FK_Solicitud_Refuerzo_Solicitante": {
+        "id": "r_FK_Solicitud_Refuerzo_Solicitante",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Asignacion",
+          "columnIds": [
+            "c_Asignacion_id_asignacion"
+          ]
+        },
+        "end": {
+          "tableId": "t_Solicitud_Refuerzo",
+          "columnIds": [
+            "c_Solicitud_Refuerzo_id_asignacion_solicitante"
+          ]
+        }
+      },
+      "r_FK_Solicitud_Refuerzo_Unidad": {
+        "id": "r_FK_Solicitud_Refuerzo_Unidad",
+        "relationshipType": 4,
+        "onDelete": 2,
+        "onUpdate": 2,
+        "start": {
+          "tableId": "t_Unidad_Serenazgo",
+          "columnIds": [
+            "c_Unidad_Serenazgo_id_unidad"
+          ]
+        },
+        "end": {
+          "tableId": "t_Solicitud_Refuerzo",
+          "columnIds": [
+            "c_Solicitud_Refuerzo_id_unidad_destino"
+          ]
+        }
+      }
+    },
+    "indexEntities": {
+      "i_UQ_Zona_DistritoSector": {
+        "id": "i_UQ_Zona_DistritoSector",
+        "name": "UQ_Zona_DistritoSector",
+        "tableId": "t_Zona_Riesgo",
+        "indexColumnIds": [
+          "ic_UQ_Zona_DistritoSector_distrito",
+          "ic_UQ_Zona_DistritoSector_nombre_sector"
+        ],
+        "unique": true
+      }
+    },
+    "indexColumnEntities": {
+      "ic_UQ_Zona_DistritoSector_distrito": {
+        "id": "ic_UQ_Zona_DistritoSector_distrito",
+        "indexId": "i_UQ_Zona_DistritoSector",
+        "columnId": "c_Zona_Riesgo_distrito",
+        "orderType": 1
+      },
+      "ic_UQ_Zona_DistritoSector_nombre_sector": {
+        "id": "ic_UQ_Zona_DistritoSector_nombre_sector",
+        "indexId": "i_UQ_Zona_DistritoSector",
+        "columnId": "c_Zona_Riesgo_nombre_sector",
+        "orderType": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,1037 @@
+{
+  "modelName": "VigIA | vigia_nosql",
+  "collections": [
+    {
+      "collectionName": "alpr_eventos",
+      "type": "object",
+      "GUID": "e21ea2bf-98c4-4190-9a01-6672ccbb2674",
+      "properties": [
+        {
+          "GUID": "ac51477d-9466-4ff0-a8de-0eb6b894bef3",
+          "type": "objectId",
+          "isActivated": true,
+          "primaryKey": true,
+          "relationshipType": "",
+          "name": "_id",
+          "required": true
+        },
+        {
+          "GUID": "e587c3cd-c390-4b47-99ee-2d83096578c5",
+          "type": "objectId",
+          "isActivated": true,
+          "primaryKey": false,
+          "relationshipType": "Foreign Key",
+          "name": "id_zona_monitoreo",
+          "required": true,
+          "parentRelationship": "6ff149b9-6b66-464c-b689-a0eaed7731e5",
+          "foreignCollection": "902be39f-fb25-4e90-9eaa-1159533b0d8b",
+          "foreignField": [
+            "902be39f-fb25-4e90-9eaa-1159533b0d8b",
+            "c32a2128-8b2f-4fde-ac23-2231975926ee"
+          ]
+        },
+        {
+          "GUID": "5628927e-8f8c-4c86-a7e8-e08c5331b751",
+          "type": "objectId",
+          "isActivated": true,
+          "primaryKey": false,
+          "relationshipType": "Foreign Key",
+          "name": "id_evidencia_meta",
+          "required": true,
+          "description": "Tipos BSON en el validador: objectId, null",
+          "parentRelationship": "96cbfa87-c919-422d-9546-fa2435141ee5",
+          "foreignCollection": "e2fc5f4f-73a7-4895-91b4-4072a31154ed",
+          "foreignField": [
+            "e2fc5f4f-73a7-4895-91b4-4072a31154ed",
+            "cbef28b1-d9ff-4e23-adc0-68057b122a8f"
+          ]
+        }
+      ],
+      "additionalProperties": false,
+      "definitions": {
+        "id": "849449f2-0131-461d-8d3d-274be85d9bc6",
+        "type": "definitions",
+        "properties": []
+      },
+      "isActivated": true
+    },
+    {
+      "collectionName": "evidencia_metadatos",
+      "type": "object",
+      "GUID": "e2fc5f4f-73a7-4895-91b4-4072a31154ed",
+      "properties": [
+        {
+          "GUID": "cbef28b1-d9ff-4e23-adc0-68057b122a8f",
+          "type": "objectId",
+          "isActivated": true,
+          "primaryKey": true,
+          "relationshipType": "",
+          "name": "_id",
+          "required": true,
+          "childRelationships": [
+            "96cbfa87-c919-422d-9546-fa2435141ee5"
+          ]
+        },
+        {
+          "GUID": "5a5894e8-18bb-4ea5-a83e-1ed5b156c3b7",
+          "type": "objectId",
+          "isActivated": true,
+          "primaryKey": false,
+          "relationshipType": "Foreign Key",
+          "name": "id_zona_monitoreo",
+          "required": true,
+          "parentRelationship": "bbd1ea66-bb00-487d-b554-2a2cad708a63",
+          "foreignCollection": "902be39f-fb25-4e90-9eaa-1159533b0d8b",
+          "foreignField": [
+            "902be39f-fb25-4e90-9eaa-1159533b0d8b",
+            "c32a2128-8b2f-4fde-ac23-2231975926ee"
+          ]
+        }
+      ],
+      "additionalProperties": false,
+      "definitions": {
+        "id": "ea27e926-c0bd-4930-bb53-8b14e1d84036",
+        "type": "definitions",
+        "properties": []
+      },
+      "isActivated": true
+    },
+    {
+      "collectionName": "telemetria_gps",
+      "type": "object",
+      "GUID": "b036300d-1d64-4c39-99e9-5c99af878458",
+      "properties": [
+        {
+          "GUID": "f6cc29ec-1387-457a-bf13-7962b57919e2",
+          "type": "objectId",
+          "isActivated": true,
+          "primaryKey": true,
+          "relationshipType": "",
+          "name": "_id",
+          "required": true
+        },
+        {
+          "GUID": "5b9fb62f-4b35-48fa-b8b3-921a52d7bad6",
+          "type": "objectId",
+          "isActivated": true,
+          "primaryKey": false,
+          "relationshipType": "Foreign Key",
+          "name": "id_zona_monitoreo",
+          "required": true,
+          "parentRelationship": "6fffcfca-305d-4ba8-b5fd-885ef7340866",
+          "foreignCollection": "902be39f-fb25-4e90-9eaa-1159533b0d8b",
+          "foreignField": [
+            "902be39f-fb25-4e90-9eaa-1159533b0d8b",
+            "c32a2128-8b2f-4fde-ac23-2231975926ee"
+          ]
+        }
+      ],
+      "additionalProperties": false,
+      "definitions": {
+        "id": "82772cc7-eece-420d-9772-ba9e254845c1",
+        "type": "definitions",
+        "properties": []
+      },
+      "isActivated": true
+    },
+    {
+      "collectionName": "mapa_calor",
+      "type": "object",
+      "GUID": "67da6936-82ae-4d8b-b8ab-995c21fe390d",
+      "properties": [
+        {
+          "GUID": "913feeeb-5f15-4471-82c6-5af0dd43c8f5",
+          "type": "objectId",
+          "isActivated": true,
+          "primaryKey": true,
+          "relationshipType": "",
+          "name": "_id",
+          "required": true,
+          "childRelationships": []
+        },
+        {
+          "GUID": "3c4581ec-f641-4fe8-8124-3f23c1fbd237",
+          "type": "objectId",
+          "isActivated": true,
+          "primaryKey": false,
+          "relationshipType": "Foreign Key",
+          "name": "id_zona_monitoreo",
+          "required": true,
+          "parentRelationship": "c9da050c-f658-49f7-9cf3-5ab64c715736",
+          "foreignCollection": "902be39f-fb25-4e90-9eaa-1159533b0d8b",
+          "foreignField": [
+            "902be39f-fb25-4e90-9eaa-1159533b0d8b",
+            "c32a2128-8b2f-4fde-ac23-2231975926ee"
+          ]
+        },
+        {
+          "GUID": "b9a4212a-42a4-54c2-97a5-3638b0de2164",
+          "type": "string",
+          "isActivated": true,
+          "primaryKey": false,
+          "relationshipType": "",
+          "name": "tipo_calculo",
+          "required": true,
+          "enumeration": [
+            "HISTORICO",
+            "PREDICTIVO"
+          ],
+          "description": "HISTORICO conserva incidentes observados. PREDICTIVO representa una proyección."
+        },
+        {
+          "GUID": "6ba027f8-b0e0-59cd-99db-41a09c5aac8a",
+          "type": "document",
+          "isActivated": true,
+          "primaryKey": false,
+          "relationshipType": "",
+          "name": "metadatos_modelo",
+          "required": false,
+          "additionalProperties": false,
+          "description": "BSON object o null. El validador $expr exige el objeto en PREDICTIVO y permite null u omisión en HISTORICO.",
+          "properties": [
+            {
+              "GUID": "9ba392a4-dc5b-5e15-89e9-a4448a244dcf",
+              "type": "string",
+              "isActivated": true,
+              "primaryKey": false,
+              "relationshipType": "",
+              "name": "algoritmo",
+              "required": true,
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "\\S"
+            },
+            {
+              "GUID": "649c2299-8c77-5024-8879-68aa2ffb65a9",
+              "type": "string",
+              "isActivated": true,
+              "primaryKey": false,
+              "relationshipType": "",
+              "name": "version",
+              "required": true,
+              "minLength": 1,
+              "maxLength": 40,
+              "pattern": "\\S"
+            },
+            {
+              "GUID": "d626294b-fc44-5b5b-b79f-831e6bf522df",
+              "type": "numeric",
+              "isActivated": true,
+              "primaryKey": false,
+              "relationshipType": "",
+              "name": "probabilidad_ocurrencia",
+              "required": true,
+              "mode": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "Número BSON entre 0 y 1, ambos incluidos."
+            },
+            {
+              "GUID": "d6009e8f-2634-50c6-a0d7-eab77d105d30",
+              "type": "numeric",
+              "isActivated": true,
+              "primaryKey": false,
+              "relationshipType": "",
+              "name": "patrullas_sugeridas",
+              "required": true,
+              "mode": "int",
+              "minimum": 0,
+              "maximum": 2147483647
+            }
+          ]
+        },
+        {
+          "GUID": "9924aeba-453e-4ba6-9d33-326f737003c3",
+          "type": "string",
+          "isActivated": true,
+          "primaryKey": false,
+          "relationshipType": "",
+          "name": "ventana_tiempo",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 50,
+          "pattern": "^[A-Z][A-Z0-9_]{0,49}$"
+        },
+        {
+          "GUID": "87c57019-afe9-4066-ad5b-d9be0b3656bd",
+          "type": "string",
+          "isActivated": true,
+          "primaryKey": false,
+          "relationshipType": "",
+          "name": "franja_horaria",
+          "required": true,
+          "enumeration": [
+            "MADRUGADA",
+            "MANANA",
+            "TARDE",
+            "NOCHE"
+          ]
+        },
+        {
+          "GUID": "a1255ef6-4e49-4fee-b8b5-f983a8eba079",
+          "type": "string",
+          "isActivated": true,
+          "primaryKey": false,
+          "relationshipType": "",
+          "name": "nivel_general",
+          "required": true,
+          "enumeration": [
+            "Bajo",
+            "Moderado",
+            "Alto"
+          ]
+        },
+        {
+          "GUID": "2a5d1f76-7a23-475e-8513-2094ba6fa3d9",
+          "type": "numeric",
+          "isActivated": true,
+          "primaryKey": false,
+          "relationshipType": "",
+          "name": "total_incidentes",
+          "required": true,
+          "mode": "int",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        {
+          "GUID": "1df1ea6a-7abc-4ef3-b003-a7fec45e1880",
+          "type": "array",
+          "isActivated": true,
+          "primaryKey": false,
+          "relationshipType": "",
+          "name": "puntos_calor",
+          "required": true,
+          "properties": [
+            {
+              "GUID": "27339cb5-4eba-4aef-a00a-aa87948e0e42",
+              "type": "document",
+              "isActivated": true,
+              "primaryKey": false,
+              "relationshipType": "",
+              "arrayItem": true,
+              "additionalProperties": false,
+              "properties": [
+                {
+                  "GUID": "3eb01b89-31de-4382-80cc-f1a924752a8a",
+                  "type": "document",
+                  "isActivated": true,
+                  "primaryKey": false,
+                  "relationshipType": "",
+                  "name": "ubicacion",
+                  "required": true,
+                  "additionalProperties": false,
+                  "properties": [
+                    {
+                      "GUID": "f6f67fa3-25af-4d10-8de4-e231bea1f841",
+                      "type": "string",
+                      "isActivated": true,
+                      "primaryKey": false,
+                      "relationshipType": "",
+                      "name": "type",
+                      "required": true,
+                      "enumeration": [
+                        "Point"
+                      ]
+                    },
+                    {
+                      "GUID": "1237ebbb-72d1-4705-9531-750fc2a2eb6d",
+                      "type": "array",
+                      "isActivated": true,
+                      "primaryKey": false,
+                      "relationshipType": "",
+                      "name": "coordinates",
+                      "required": true,
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "additionalItems": false,
+                      "properties": [
+                        {
+                          "GUID": "86fd1e98-87bd-4251-b4a1-64cc717be490",
+                          "type": "numeric",
+                          "isActivated": true,
+                          "primaryKey": false,
+                          "relationshipType": "",
+                          "arrayItem": true,
+                          "mode": "number",
+                          "minimum": -180,
+                          "maximum": 180,
+                          "description": "Tipos BSON en el validador: int, long, double, decimal"
+                        },
+                        {
+                          "GUID": "732d6010-c98b-4f54-93a7-72caf2bf330f",
+                          "type": "numeric",
+                          "isActivated": true,
+                          "primaryKey": false,
+                          "relationshipType": "",
+                          "arrayItem": true,
+                          "mode": "number",
+                          "minimum": -90,
+                          "maximum": 90,
+                          "description": "Tipos BSON en el validador: int, long, double, decimal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "GUID": "2f79c02c-4276-4574-bd65-80d085c73f5c",
+                  "type": "numeric",
+                  "isActivated": true,
+                  "primaryKey": false,
+                  "relationshipType": "",
+                  "name": "intensidad",
+                  "required": true,
+                  "mode": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Tipos BSON en el validador: int, long, double, decimal"
+                },
+                {
+                  "GUID": "780c2d6f-f80c-4a28-8fdb-ae0519ccc7ec",
+                  "type": "numeric",
+                  "isActivated": true,
+                  "primaryKey": false,
+                  "relationshipType": "",
+                  "name": "cantidad",
+                  "required": true,
+                  "mode": "int",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                {
+                  "GUID": "3b9f3adc-ef72-4829-a2d4-1343df156378",
+                  "type": "string",
+                  "isActivated": true,
+                  "primaryKey": false,
+                  "relationshipType": "",
+                  "name": "categoria_predominante",
+                  "required": true,
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "pattern": "\\S"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "GUID": "6bf9b510-3927-48bc-89c2-84cd6e09aa70",
+          "type": "boolean",
+          "isActivated": true,
+          "primaryKey": false,
+          "relationshipType": "",
+          "name": "vigente",
+          "required": true
+        },
+        {
+          "GUID": "5eb027a8-2f5d-4996-980e-e8455abb9d95",
+          "type": "date",
+          "isActivated": true,
+          "primaryKey": false,
+          "relationshipType": "",
+          "name": "actualizado_en",
+          "required": true
+        }
+      ],
+      "additionalProperties": false,
+      "definitions": {
+        "id": "d16b1f55-1242-4581-ad15-40c461f311a8",
+        "type": "definitions",
+        "properties": []
+      },
+      "isActivated": true,
+      "description": "Mapas históricos y predictivos por zona. El índice único parcial permite un mapa vigente por tipo y zona.",
+      "indexes": [
+        {
+          "id": "e78eef1d-0b22-53f9-ae0d-a8ffdd0da9cf",
+          "name": "uq_mapa_activo_por_zona_tipo",
+          "isActivated": true,
+          "unique": true,
+          "partialFilterExpression": "{\"vigente\": true}",
+          "key": [
+            {
+              "keyId": "3c4581ec-f641-4fe8-8124-3f23c1fbd237",
+              "type": "ascending"
+            },
+            {
+              "keyId": "b9a4212a-42a4-54c2-97a5-3638b0de2164",
+              "type": "ascending"
+            },
+            {
+              "keyId": "6bf9b510-3927-48bc-89c2-84cd6e09aa70",
+              "type": "ascending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "collectionName": "zonas_monitoreo",
+      "type": "object",
+      "GUID": "902be39f-fb25-4e90-9eaa-1159533b0d8b",
+      "properties": [
+        {
+          "GUID": "c32a2128-8b2f-4fde-ac23-2231975926ee",
+          "type": "objectId",
+          "isActivated": true,
+          "primaryKey": true,
+          "relationshipType": "",
+          "name": "_id",
+          "required": true,
+          "childRelationships": [
+            "c9da050c-f658-49f7-9cf3-5ab64c715736",
+            "6fffcfca-305d-4ba8-b5fd-885ef7340866",
+            "6ff149b9-6b66-464c-b689-a0eaed7731e5",
+            "bbd1ea66-bb00-487d-b554-2a2cad708a63"
+          ]
+        }
+      ],
+      "additionalProperties": false,
+      "definitions": {
+        "id": "de8265aa-eaa9-4592-8b85-fd73c9a4b682",
+        "type": "definitions",
+        "properties": []
+      },
+      "isActivated": true
+    }
+  ],
+  "buckets": [],
+  "views": [],
+  "relationships": [
+    {
+      "GUID": "c9da050c-f658-49f7-9cf3-5ab64c715736",
+      "name": "mapa_calor.id_zona_monitoreo → zonas_monitoreo._id",
+      "description": "Una zona puede tener muchos mapas. mapa_calor.id_zona_monitoreo apunta a zonas_monitoreo._id.",
+      "comments": "",
+      "relationshipType": "Foreign Key",
+      "parentCollection": "902be39f-fb25-4e90-9eaa-1159533b0d8b",
+      "parentField": [
+        [
+          "902be39f-fb25-4e90-9eaa-1159533b0d8b",
+          "c32a2128-8b2f-4fde-ac23-2231975926ee"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childCollection": "67da6936-82ae-4d8b-b8ab-995c21fe390d",
+      "childField": [
+        [
+          "67da6936-82ae-4d8b-b8ab-995c21fe390d",
+          "3c4581ec-f641-4fe8-8124-3f23c1fbd237"
+        ]
+      ],
+      "childCardinality": "0..n",
+      "hackoladeStyles": {
+        "GUID": "a493ff67-4a0d-4e23-8f2a-9476118fc90f",
+        "type": "Orthogonal",
+        "autoPositioning": true,
+        "thickness": 2,
+        "color": "#1c7086",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1420,
+            "y": 1179.5
+          },
+          {
+            "x": 1480,
+            "y": 1179.5
+          },
+          {
+            "x": 1480,
+            "y": 1208.3333333333333
+          },
+          {
+            "x": 1540,
+            "y": 1208.3333333333333
+          }
+        ],
+        "sides": [
+          "right",
+          "left"
+        ]
+      },
+      "isActivated": true
+    },
+    {
+      "GUID": "6fffcfca-305d-4ba8-b5fd-885ef7340866",
+      "name": "telemetria_gps.id_zona_monitoreo → zonas_monitoreo._id",
+      "description": "telemetria_gps.id_zona_monitoreo apunta a zonas_monitoreo._id.",
+      "comments": "",
+      "relationshipType": "Foreign Key",
+      "parentCollection": "902be39f-fb25-4e90-9eaa-1159533b0d8b",
+      "parentField": [
+        [
+          "902be39f-fb25-4e90-9eaa-1159533b0d8b",
+          "c32a2128-8b2f-4fde-ac23-2231975926ee"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childCollection": "b036300d-1d64-4c39-99e9-5c99af878458",
+      "childField": [
+        [
+          "b036300d-1d64-4c39-99e9-5c99af878458",
+          "5b9fb62f-4b35-48fa-b8b3-921a52d7bad6"
+        ]
+      ],
+      "childCardinality": "0..n",
+      "hackoladeStyles": {
+        "GUID": "844c8cdd-829a-47ea-8df3-8f73b230afe3",
+        "type": "Orthogonal",
+        "autoPositioning": true,
+        "thickness": 2,
+        "color": "#1c7086",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1420,
+            "y": 1486.5
+          },
+          {
+            "x": 1480,
+            "y": 1486.5
+          },
+          {
+            "x": 1480,
+            "y": 1226.6666666666667
+          },
+          {
+            "x": 1540,
+            "y": 1226.6666666666667
+          }
+        ],
+        "sides": [
+          "right",
+          "left"
+        ]
+      },
+      "isActivated": true
+    },
+    {
+      "GUID": "6ff149b9-6b66-464c-b689-a0eaed7731e5",
+      "name": "alpr_eventos.id_zona_monitoreo → zonas_monitoreo._id",
+      "description": "alpr_eventos.id_zona_monitoreo apunta a zonas_monitoreo._id.",
+      "comments": "",
+      "relationshipType": "Foreign Key",
+      "parentCollection": "902be39f-fb25-4e90-9eaa-1159533b0d8b",
+      "parentField": [
+        [
+          "902be39f-fb25-4e90-9eaa-1159533b0d8b",
+          "c32a2128-8b2f-4fde-ac23-2231975926ee"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childCollection": "e21ea2bf-98c4-4190-9a01-6672ccbb2674",
+      "childField": [
+        [
+          "e21ea2bf-98c4-4190-9a01-6672ccbb2674",
+          "e587c3cd-c390-4b47-99ee-2d83096578c5"
+        ]
+      ],
+      "childCardinality": "0..n",
+      "hackoladeStyles": {
+        "GUID": "f41957c6-c670-478e-824e-175d012b4e34",
+        "type": "Orthogonal",
+        "autoPositioning": true,
+        "thickness": 2,
+        "color": "#1c7086",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 2080,
+            "y": 1045.5
+          },
+          {
+            "x": 2020,
+            "y": 1045.5
+          },
+          {
+            "x": 2020,
+            "y": 1208.3333333333333
+          },
+          {
+            "x": 1960,
+            "y": 1208.3333333333333
+          }
+        ],
+        "sides": [
+          "left",
+          "right"
+        ]
+      },
+      "isActivated": true
+    },
+    {
+      "GUID": "bbd1ea66-bb00-487d-b554-2a2cad708a63",
+      "name": "evidencia_metadatos.id_zona_monitoreo → zonas_monitoreo._id",
+      "description": "evidencia_metadatos.id_zona_monitoreo apunta a zonas_monitoreo._id.",
+      "comments": "",
+      "relationshipType": "Foreign Key",
+      "parentCollection": "902be39f-fb25-4e90-9eaa-1159533b0d8b",
+      "parentField": [
+        [
+          "902be39f-fb25-4e90-9eaa-1159533b0d8b",
+          "c32a2128-8b2f-4fde-ac23-2231975926ee"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childCollection": "e2fc5f4f-73a7-4895-91b4-4072a31154ed",
+      "childField": [
+        [
+          "e2fc5f4f-73a7-4895-91b4-4072a31154ed",
+          "5a5894e8-18bb-4ea5-a83e-1ed5b156c3b7"
+        ]
+      ],
+      "childCardinality": "0..n",
+      "hackoladeStyles": {
+        "GUID": "b9e41484-b8be-46b8-8090-81a33cad3e38",
+        "type": "Orthogonal",
+        "autoPositioning": true,
+        "thickness": 2,
+        "color": "#1c7086",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 2080,
+            "y": 1636.5
+          },
+          {
+            "x": 2020,
+            "y": 1636.5
+          },
+          {
+            "x": 2020,
+            "y": 1226.6666666666667
+          },
+          {
+            "x": 1960,
+            "y": 1226.6666666666667
+          }
+        ],
+        "sides": [
+          "left",
+          "right"
+        ]
+      },
+      "isActivated": true
+    },
+    {
+      "GUID": "96cbfa87-c919-422d-9546-fa2435141ee5",
+      "name": "alpr_eventos.id_evidencia_meta → evidencia_metadatos._id",
+      "description": "Una evidencia se enlaza con cero o un evento ALPR. El evento guarda el identificador cuando tiene evidencia.",
+      "comments": "",
+      "relationshipType": "Foreign Key",
+      "parentCollection": "e2fc5f4f-73a7-4895-91b4-4072a31154ed",
+      "parentField": [
+        [
+          "e2fc5f4f-73a7-4895-91b4-4072a31154ed",
+          "cbef28b1-d9ff-4e23-adc0-68057b122a8f"
+        ]
+      ],
+      "parentCardinality": "0..1",
+      "childCollection": "e21ea2bf-98c4-4190-9a01-6672ccbb2674",
+      "childField": [
+        [
+          "e21ea2bf-98c4-4190-9a01-6672ccbb2674",
+          "5628927e-8f8c-4c86-a7e8-e08c5331b751"
+        ]
+      ],
+      "childCardinality": "0..1",
+      "hackoladeStyles": {
+        "GUID": "efce8c35-75af-41bd-a306-1d8111e6e6de",
+        "type": "Orthogonal",
+        "autoPositioning": false,
+        "thickness": 2,
+        "color": "#1c7086",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 2500,
+            "y": 1068
+          },
+          {
+            "x": 2570,
+            "y": 1068
+          },
+          {
+            "x": 2570,
+            "y": 1631
+          },
+          {
+            "x": 2500,
+            "y": 1631
+          }
+        ],
+        "sides": [
+          "right",
+          "right"
+        ]
+      },
+      "isActivated": true
+    }
+  ],
+  "users": [],
+  "diagramViews": [],
+  "idToNameHashTable": {
+    "e21ea2bf-98c4-4190-9a01-6672ccbb2674": "alpr_eventos",
+    "e2fc5f4f-73a7-4895-91b4-4072a31154ed": "evidencia_metadatos",
+    "b036300d-1d64-4c39-99e9-5c99af878458": "telemetria_gps",
+    "67da6936-82ae-4d8b-b8ab-995c21fe390d": "mapa_calor",
+    "902be39f-fb25-4e90-9eaa-1159533b0d8b": "zonas_monitoreo",
+    "ac51477d-9466-4ff0-a8de-0eb6b894bef3": "_id",
+    "e587c3cd-c390-4b47-99ee-2d83096578c5": "id_zona_monitoreo",
+    "5628927e-8f8c-4c86-a7e8-e08c5331b751": "id_evidencia_meta",
+    "cbef28b1-d9ff-4e23-adc0-68057b122a8f": "_id",
+    "5a5894e8-18bb-4ea5-a83e-1ed5b156c3b7": "id_zona_monitoreo",
+    "f6cc29ec-1387-457a-bf13-7962b57919e2": "_id",
+    "5b9fb62f-4b35-48fa-b8b3-921a52d7bad6": "id_zona_monitoreo",
+    "913feeeb-5f15-4471-82c6-5af0dd43c8f5": "_id",
+    "3c4581ec-f641-4fe8-8124-3f23c1fbd237": "id_zona_monitoreo",
+    "c32a2128-8b2f-4fde-ac23-2231975926ee": "_id",
+    "f6b9fe20-d384-4a8d-b1d9-c9b2930ec7f7": "Campos de alpr_eventos",
+    "ceee9a22-c2af-40ec-a68d-7d5c04378226": "Campos de evidencia_metadatos",
+    "2ee8780e-b111-407f-876c-5f0e738fa8d8": "Campos de telemetria_gps",
+    "dccd025a-a6e7-4893-9f02-397a9f28f10d": "Campos de mapa_calor",
+    "6ce7d6ed-b993-4cdd-a12b-b5f63174aad6": "Campos de zonas_monitoreo",
+    "5b6b9fae-dfa9-4100-aed9-1745238abe34": "Cardinalidades",
+    "b9a4212a-42a4-54c2-97a5-3638b0de2164": "tipo_calculo",
+    "6ba027f8-b0e0-59cd-99db-41a09c5aac8a": "metadatos_modelo",
+    "9ba392a4-dc5b-5e15-89e9-a4448a244dcf": "algoritmo",
+    "649c2299-8c77-5024-8879-68aa2ffb65a9": "version",
+    "d626294b-fc44-5b5b-b79f-831e6bf522df": "probabilidad_ocurrencia",
+    "d6009e8f-2634-50c6-a0d7-eab77d105d30": "patrullas_sugeridas",
+    "9924aeba-453e-4ba6-9d33-326f737003c3": "ventana_tiempo",
+    "87c57019-afe9-4066-ad5b-d9be0b3656bd": "franja_horaria",
+    "a1255ef6-4e49-4fee-b8b5-f983a8eba079": "nivel_general",
+    "2a5d1f76-7a23-475e-8513-2094ba6fa3d9": "total_incidentes",
+    "1df1ea6a-7abc-4ef3-b003-a7fec45e1880": "puntos_calor",
+    "3eb01b89-31de-4382-80cc-f1a924752a8a": "ubicacion",
+    "f6f67fa3-25af-4d10-8de4-e231bea1f841": "type",
+    "1237ebbb-72d1-4705-9531-750fc2a2eb6d": "coordinates",
+    "2f79c02c-4276-4574-bd65-80d085c73f5c": "intensidad",
+    "780c2d6f-f80c-4a28-8fdb-ae0519ccc7ec": "cantidad",
+    "3b9f3adc-ef72-4829-a2d4-1343df156378": "categoria_predominante",
+    "6bf9b510-3927-48bc-89c2-84cd6e09aa70": "vigente",
+    "5eb027a8-2f5d-4996-980e-e8455abb9d95": "actualizado_en"
+  },
+  "definitions": {
+    "id": "a570e035-52ac-49cd-84b7-348f917a6deb",
+    "type": "definitions",
+    "properties": []
+  },
+  "polyglotDefinitions": {
+    "type": "polyglotDefinitions",
+    "properties": [],
+    "GUID": "8b83b66a-23a6-4079-b7e3-71a985b9f8f4"
+  },
+  "externalDefinitions": {
+    "type": "externalDefinitions",
+    "properties": [],
+    "GUID": "d900eff3-3348-479d-a0fc-f16598aeceb3"
+  },
+  "sources": [],
+  "decorativeSymbols": [
+    {
+      "GUID": "f6b9fe20-d384-4a8d-b1d9-c9b2930ec7f7",
+      "name": "Campos de alpr_eventos",
+      "type": "annotation",
+      "bucketId": "",
+      "disableInitialFocus": true,
+      "value": "```text\nid_camara_alpr               int\nid_lectura_alpr              int | null\nid_vehiculo                  int | null\nplaca_ocr                    string\nnivel_confianza              number\ncandidatos                   arr<doc> (máx. 5)\n  placa                      string\n  confianza                  number\nimagen                       doc\n  objeto                     string\n  ancho                      int\n  alto                       int\n  bbox                       int[4]\n  atributos_estimados        doc\nubicacion                    doc\n  type                       string\n  coordinates                [number, number]\nprocesamiento                doc\n  version_software           string\n  latencia_ms                int\npromovido                    bool\ncapturado_en                 date\n```"
+    },
+    {
+      "GUID": "ceee9a22-c2af-40ec-a68d-7d5c04378226",
+      "name": "Campos de evidencia_metadatos",
+      "type": "annotation",
+      "bucketId": "",
+      "disableInitialFocus": true,
+      "value": "```text\nid_evidencia                 int | null\ntipo_archivo                 string\nhash_sha256                  string\ncaptura                      doc\n  dispositivo                string\n  sistema                    string\n  ancho                      int\n  alto                       int\n  duracion_s                 number | null\n  tamano_bytes               int | long\n  tomada_en                  date\n  ubicacion                  doc\n    type                     string\n    coordinates              [number, number]\nmoderacion                   doc\n  etiquetas                  arr<string>\n  rostros_difuminados        bool\n  placas_difuminadas         bool\n  puntaje_sensibilidad       number\nregistrado_en                date\n```"
+    },
+    {
+      "GUID": "2ee8780e-b111-407f-876c-5f0e738fa8d8",
+      "name": "Campos de telemetria_gps",
+      "type": "annotation",
+      "bucketId": "",
+      "disableInitialFocus": true,
+      "value": "```text\nid_unidad                    int\nid_oficial                   int\ninicio                       date\nfin                          date\ntotal_puntos                 int\nposiciones                   arr<doc> (máx. 720)\n  ts                         date\n  loc                        doc\n    type                     string\n    coordinates              [number, number]\n  velocidad_kmh              number\n  precision_m                number\n  bateria_pct                number\nexpira_en                    date\n```"
+    },
+    {
+      "GUID": "6ce7d6ed-b993-4cdd-a12b-b5f63174aad6",
+      "name": "Campos de zonas_monitoreo",
+      "type": "annotation",
+      "bucketId": "",
+      "disableInitialFocus": true,
+      "value": "```text\ncodigo_zona                  int\ndistrito                     string\nnombre_sector                string\nnivel_riesgo_actual          string | null\nincidentes_recientes         arr<doc> (máx. 20)\n  id_incidente               int\n  codigo_referencia          string\n  tipo_incidente             string\n  resumen_publico            string\n  fecha                      date\n  ubicacion_aprox            doc\n    type                     string\n    coordinates              [number, number]\n  fotos_publicas             arr<string>\nactualizado_en               date\n```"
+    },
+    {
+      "GUID": "5b6b9fae-dfa9-4100-aed9-1745238abe34",
+      "name": "Cardinalidades",
+      "type": "annotation",
+      "bucketId": "",
+      "disableInitialFocus": true,
+      "value": "La zona tiene una relación **1:N** con mapas, documentos GPS, eventos ALPR y fichas de evidencia.\n\nUna evidencia se asocia con **0..1** eventos ALPR.\n\nEl documento dependiente almacena el ObjectId.\n\ndoc = subdocumento · arr = arreglo\n\nnumber = int, long, double o decimal"
+    }
+  ],
+  "businessGlossaries": [],
+  "businessGlossaryTerms": [],
+  "dbVersion": "v8.x",
+  "dbVendor": "MongoDB",
+  "appTarget": "MONGODB",
+  "creationTS": "2016-10-21T01:57:47.887Z",
+  "GUID": "54526354-7f06-4d71-8de3-109c39253fac",
+  "code": "",
+  "lastModifTS": "2026-12-03T17:03:24.550Z",
+  "persistenceSchemaVersion": "9",
+  "description": "Diagrama documental. Los campos se muestran en anotaciones jerárquicas. El esquema se instala con vigia_nosql-aciclico.js.",
+  "comments": "",
+  "author": "CivisGuard",
+  "version": "1.0",
+  "validation": "MongoDB extension",
+  "isCreatedByPlugin": true,
+  "pluginInformation": {
+    "pluginEngineVersion": "1.0.0"
+  },
+  "applicationInformation": {
+    "version": "9.0.2"
+  },
+  "hackoladeMeta": {
+    "customPropertiesUpdated": true
+  },
+  "settings": {
+    "centralPane": {
+      "dbLevel": {
+        "erd": [
+          {
+            "GUID": "e21ea2bf-98c4-4190-9a01-6672ccbb2674",
+            "x": 2080,
+            "y": 1000,
+            "width": 420,
+            "height": 91
+          },
+          {
+            "GUID": "e2fc5f4f-73a7-4895-91b4-4072a31154ed",
+            "x": 2080,
+            "y": 1600,
+            "width": 420,
+            "height": 73
+          },
+          {
+            "GUID": "b036300d-1d64-4c39-99e9-5c99af878458",
+            "x": 1000,
+            "y": 1450,
+            "width": 420,
+            "height": 73
+          },
+          {
+            "GUID": "67da6936-82ae-4d8b-b8ab-995c21fe390d",
+            "x": 1000,
+            "y": 930,
+            "width": 420,
+            "height": 499
+          },
+          {
+            "GUID": "902be39f-fb25-4e90-9eaa-1159533b0d8b",
+            "x": 1540,
+            "y": 1190,
+            "width": 420,
+            "height": 55
+          }
+        ],
+        "erdDefinitions": {
+          "erd": [],
+          "rootPath": [],
+          "entities": [],
+          "decorativeSymbols": []
+        },
+        "buckets": [],
+        "collapsedNodes": [],
+        "activeRelationship": "",
+        "activeRelationshipFields": {
+          "childField": [],
+          "parentField": []
+        },
+        "selectedCollections": [],
+        "displayColorPicker": false,
+        "graphView": {
+          "erd": [],
+          "buckets": [],
+          "decorativeSymbols": [],
+          "forceLayout": true,
+          "defaultLinkLength": 300
+        },
+        "diagramViews": [],
+        "decorativeSymbols": [
+          {
+            "GUID": "f6b9fe20-d384-4a8d-b1d9-c9b2930ec7f7",
+            "x": 2080,
+            "y": 1093,
+            "width": 420,
+            "height": 483
+          },
+          {
+            "GUID": "ceee9a22-c2af-40ec-a68d-7d5c04378226",
+            "x": 2080,
+            "y": 1675,
+            "width": 420,
+            "height": 445
+          },
+          {
+            "GUID": "2ee8780e-b111-407f-876c-5f0e738fa8d8",
+            "x": 1000,
+            "y": 1525,
+            "width": 420,
+            "height": 331
+          },
+          {
+            "GUID": "6ce7d6ed-b993-4cdd-a12b-b5f63174aad6",
+            "x": 1540,
+            "y": 1247,
+            "width": 420,
+            "height": 350
+          },
+          {
+            "GUID": "5b6b9fae-dfa9-4100-aed9-1745238abe34",
+            "x": 1540,
+            "y": 1700,
+            "width": 420,
+            "height": 185
+          }
+        ],
+        "nestedCollectionsLayout": "horizontal",
+        "options": [
+          {
+            "GUID": "e21ea2bf-98c4-4190-9a01-6672ccbb2674",
+            "autoWidth": false,
+            "autoHeight": false
+          },
+          {
+            "GUID": "e2fc5f4f-73a7-4895-91b4-4072a31154ed",
+            "autoWidth": false,
+            "autoHeight": false
+          },
+          {
+            "GUID": "b036300d-1d64-4c39-99e9-5c99af878458",
+            "autoWidth": false,
+            "autoHeight": false
+          },
+          {
+            "GUID": "67da6936-82ae-4d8b-b8ab-995c21fe390d",
+            "autoWidth": false,
+            "autoHeight": false
+          },
+          {
+            "GUID": "902be39f-fb25-4e90-9eaa-1159533b0d8b",
+            "autoWidth": false,
+            "autoHeight": false
+          }
+        ],
+        "relationshipUpdateDisabled": false
+      },
+      "collectionLevel": {},
+      "changed": false
+    },
+    "dtDiagram": {
+      "collapsedNodes": [],
+      "shouldDistributeCollections": false
+    }
+  }
+}
