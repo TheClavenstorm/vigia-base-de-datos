@@ -1,0 +1,50 @@
+{
+  "sqlserver": {
+    "base": "VigIA_Mininter_Piloto",
+    "version": "17.0.1000.7",
+    "tablas": {
+      "Administrador": 1,
+      "Asignacion": 32,
+      "Camara_ALPR": 8,
+      "Ciudadano": 8,
+      "Configuracion_Sistema": 1,
+      "Evidencia": 16,
+      "Incidente": 48,
+      "Incidente_Vehiculo": 8,
+      "Lectura_ALPR": 8,
+      "Oficial_Serenazgo": 8,
+      "Operador": 1,
+      "Reporte": 56,
+      "Solicitud_Refuerzo": 8,
+      "Unidad_Serenazgo": 8,
+      "Usuario": 18,
+      "Vehiculo": 8,
+      "Zona_Riesgo": 8
+    },
+    "claves_foraneas": 28
+  },
+  "mongodb": {
+    "base": "vigia_nosql_prueba_mininter",
+    "version": "8.0.17",
+    "puerto": 27934,
+    "colecciones": {
+      "evidencia_metadatos": 24,
+      "alpr_eventos": 16,
+      "mapa_calor": 32,
+      "telemetria_gps": 8,
+      "zonas_monitoreo": 8
+    },
+    "referencias_verificadas": 5,
+    "referencias_huerfanas": 0
+  },
+  "zonas_coincidentes": 8,
+  "expedientes_publicos_coincidentes": 32,
+  "fotos_aprobadas_coincidentes": 8,
+  "mapas_por_franja": 32,
+  "despachos_abiertos": 8,
+  "expedientes_con_avisos_consolidados": 8,
+  "lecturas_promovidas_coincidentes": 8,
+  "evidencias_id_sql_coincidentes": 16,
+  "puntos_gps": 96,
+  "identidades_anonimas_expuestas": 0
+}

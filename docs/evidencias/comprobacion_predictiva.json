@@ -1,0 +1,23 @@
+{
+  "sqlserver": {
+    "base": "VigIA_Mininter_Piloto",
+    "vista": "dbo.VW_Dataset_Entrenamiento",
+    "grupos": 32,
+    "incidentes_en_vista": 32,
+    "incidentes_validados": 32
+  },
+  "mongodb": {
+    "base": "vigia_nosql_prueba_mininter",
+    "version": "8.0.17",
+    "mapas_historicos_conservados": 32,
+    "mapas_vigentes_de_tipos_distintos_en_la_prueba": 2,
+    "rechaza_segundo_mapa_vigente_del_mismo_tipo": true,
+    "rechaza_predictivo_sin_metadatos": true,
+    "rechaza_historico_con_metadatos_de_modelo": true,
+    "rechaza_probabilidad_mayor_que_uno": true,
+    "repeticion_migracion_documentos_modificados": 0,
+    "mapas_predictivos_de_prueba_retirados": true,
+    "version_anterior_aceptaba_historico_sin_metadatos": true,
+    "regla_actual": "La demo exige metadatos_modelo presente con valor null en mapas HISTORICO."
+  }
+}

@@ -1,0 +1,356 @@
+{
+  "$and": [
+    {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "additionalProperties": false,
+        "required": [
+          "_id",
+          "id_zona_monitoreo",
+          "tipo_calculo",
+          "metadatos_modelo",
+          "ventana_tiempo",
+          "franja_horaria",
+          "nivel_general",
+          "total_incidentes",
+          "puntos_calor",
+          "vigente",
+          "actualizado_en"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "id_zona_monitoreo": {
+            "bsonType": "objectId"
+          },
+          "tipo_calculo": {
+            "bsonType": "string",
+            "enum": [
+              "HISTORICO",
+              "PREDICTIVO"
+            ]
+          },
+          "metadatos_modelo": {
+            "bsonType": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "algoritmo": {
+                "bsonType": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "pattern": "\\S"
+              },
+              "version": {
+                "bsonType": "string",
+                "minLength": 1,
+                "maxLength": 40,
+                "pattern": "\\S"
+              },
+              "probabilidad_ocurrencia": {
+                "bsonType": [
+                  "int",
+                  "long",
+                  "double",
+                  "decimal"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              },
+              "patrullas_sugeridas": {
+                "bsonType": "int",
+                "minimum": 0,
+                "maximum": 2147483647
+              }
+            }
+          },
+          "ventana_tiempo": {
+            "bsonType": "object",
+            "additionalProperties": false,
+            "required": [
+              "desde",
+              "hasta"
+            ],
+            "properties": {
+              "desde": {
+                "bsonType": "date"
+              },
+              "hasta": {
+                "bsonType": "date"
+              }
+            }
+          },
+          "franja_horaria": {
+            "bsonType": "string",
+            "enum": [
+              "MADRUGADA",
+              "MANANA",
+              "TARDE",
+              "NOCHE"
+            ]
+          },
+          "nivel_general": {
+            "bsonType": "string",
+            "enum": [
+              "Bajo",
+              "Moderado",
+              "Alto"
+            ]
+          },
+          "total_incidentes": {
+            "bsonType": "int",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "puntos_calor": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "object",
+              "additionalProperties": false,
+              "required": [
+                "ubicacion",
+                "intensidad",
+                "cantidad",
+                "categoria_predominante"
+              ],
+              "properties": {
+                "ubicacion": {
+                  "bsonType": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "type",
+                    "coordinates"
+                  ],
+                  "properties": {
+                    "type": {
+                      "bsonType": "string",
+                      "enum": [
+                        "Point"
+                      ]
+                    },
+                    "coordinates": {
+                      "bsonType": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": [
+                        {
+                          "bsonType": [
+                            "int",
+                            "long",
+                            "double",
+                            "decimal"
+                          ],
+                          "minimum": -180,
+                          "maximum": 180
+                        },
+                        {
+                          "bsonType": [
+                            "int",
+                            "long",
+                            "double",
+                            "decimal"
+                          ],
+                          "minimum": -90,
+                          "maximum": 90
+                        }
+                      ],
+                      "additionalItems": false
+                    }
+                  }
+                },
+                "intensidad": {
+                  "bsonType": [
+                    "int",
+                    "long",
+                    "double",
+                    "decimal"
+                  ],
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "cantidad": {
+                  "bsonType": "int",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                "categoria_predominante": {
+                  "bsonType": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "pattern": "\\S"
+                }
+              }
+            }
+          },
+          "vigente": {
+            "bsonType": "bool"
+          },
+          "actualizado_en": {
+            "bsonType": "date"
+          }
+        }
+      }
+    },
+    {
+      "$expr": {
+        "$and": [
+          {
+            "$allElementsTrue": [
+              {
+                "$map": {
+                  "input": {
+                    "$cond": [
+                      {
+                        "$isArray": "$puntos_calor"
+                      },
+                      "$puntos_calor",
+                      []
+                    ]
+                  },
+                  "as": "p",
+                  "in": {
+                    "$lte": [
+                      "$$p.cantidad",
+                      "$total_incidentes"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "$lt": [
+              "$ventana_tiempo.desde",
+              "$ventana_tiempo.hasta"
+            ]
+          },
+          {
+            "$cond": [
+              {
+                "$eq": [
+                  "$tipo_calculo",
+                  "PREDICTIVO"
+                ]
+              },
+              {
+                "$and": [
+                  {
+                    "$eq": [
+                      {
+                        "$type": "$metadatos_modelo"
+                      },
+                      "object"
+                    ]
+                  },
+                  {
+                    "$ne": [
+                      {
+                        "$type": "$metadatos_modelo.algoritmo"
+                      },
+                      "missing"
+                    ]
+                  },
+                  {
+                    "$ne": [
+                      {
+                        "$type": "$metadatos_modelo.version"
+                      },
+                      "missing"
+                    ]
+                  },
+                  {
+                    "$ne": [
+                      {
+                        "$type": "$metadatos_modelo.probabilidad_ocurrencia"
+                      },
+                      "missing"
+                    ]
+                  },
+                  {
+                    "$ne": [
+                      {
+                        "$type": "$metadatos_modelo.patrullas_sugeridas"
+                      },
+                      "missing"
+                    ]
+                  },
+                  {
+                    "$eq": [
+                      "$nivel_general",
+                      {
+                        "$switch": {
+                          "branches": [
+                            {
+                              "case": {
+                                "$lt": [
+                                  "$metadatos_modelo.probabilidad_ocurrencia",
+                                  {
+                                    "$cond": [
+                                      {
+                                        "$eq": [
+                                          {
+                                            "$type": "$metadatos_modelo.probabilidad_ocurrencia"
+                                          },
+                                          "decimal"
+                                        ]
+                                      },
+                                      {
+                                        "$numberDecimal": "0.33"
+                                      },
+                                      0.33
+                                    ]
+                                  }
+                                ]
+                              },
+                              "then": "Bajo"
+                            },
+                            {
+                              "case": {
+                                "$lt": [
+                                  "$metadatos_modelo.probabilidad_ocurrencia",
+                                  {
+                                    "$cond": [
+                                      {
+                                        "$eq": [
+                                          {
+                                            "$type": "$metadatos_modelo.probabilidad_ocurrencia"
+                                          },
+                                          "decimal"
+                                        ]
+                                      },
+                                      {
+                                        "$numberDecimal": "0.66"
+                                      },
+                                      0.66
+                                    ]
+                                  }
+                                ]
+                              },
+                              "then": "Moderado"
+                            }
+                          ],
+                          "default": "Alto"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "$eq": [
+                  {
+                    "$type": "$metadatos_modelo"
+                  },
+                  "null"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

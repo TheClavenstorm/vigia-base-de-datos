@@ -1,0 +1,12 @@
+{
+  "base": "vigia_nosql_prueba_demo",
+  "puerto": 27934,
+  "historicos_con_nulo": 32,
+  "predictivos": 1,
+  "ventanas_bson": 33,
+  "rechaza_sin_tipo": true,
+  "rechaza_ventana_texto": true,
+  "rechaza_historico_sin_metadatos": true,
+  "rechaza_predictivo_sin_version": true,
+  "pares_zona_expediente_coincidentes_con_sql": 32
+}
